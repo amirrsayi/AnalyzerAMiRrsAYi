@@ -3,208 +3,104 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070817">
 <title>AMIR🫰🏻MAHI | ANALYZER AI PRO PLUS</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
- --bg:#070817;--panel:#11152b;--cyan:#00efff;
- --purple:#a66bff;--pink:#ff4cbd;--green:#00f0a0;
- --text:#f4f4ff;--muted:#9ba3c5;
-}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Tahoma,Arial,sans-serif;overflow-x:hidden;
- min-height:100vh;
-}
-#floating{
- position:fixed;inset:0;overflow:hidden;pointer-events:none;
- z-index:0;
-}
-.float-number{
- position:absolute;bottom:-80px;
- color:#00eaff;font-weight:900;
- text-shadow:0 0 12px #00eaff,0 0 28px #8c4dff;
- opacity:.30;white-space:nowrap;
- animation:rise linear infinite;
-}
-@keyframes rise{
- 0%{transform:translateY(0) rotate(-8deg);opacity:0}
- 12%{opacity:.34}
- 85%{opacity:.28}
- 100%{transform:translateY(-120vh) rotate(10deg);opacity:0}
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background:
- radial-gradient(ellipse at 15% 15%,#172b6040,transparent 45%),
- radial-gradient(ellipse at 85% 55%,#5b1d6b30,transparent 45%);
-}
-.app{
- position:relative;z-index:1;max-width:950px;
- margin:auto;padding:18px 13px 45px;
-}
+:root{--bg:#070817;--panel:#11162d;--cyan:#00eaff;--purple:#ae75ff;--pink:#ff58bd;--green:#00e6a0;--muted:#a1aacb}
+body{margin:0;background:var(--bg);color:#f5f5ff;font-family:Tahoma,Arial;overflow-x:hidden;min-height:100vh}
+#floating{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float-number{position:absolute;bottom:-80px;color:#00eaff;font-weight:900;text-shadow:0 0 12px #00eaff,0 0 28px #8c4dff;opacity:.3;white-space:nowrap;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.34}85%{opacity:.28}100%{transform:translateY(-120vh) rotate(10deg);opacity:0}}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 15% 15%,#172b6040,transparent 45%),radial-gradient(ellipse at 85% 55%,#5b1d6b30,transparent 45%)}
+.app{position:relative;z-index:1;max-width:950px;margin:auto;padding:16px 13px 45px}
 header{text-align:center;padding:25px 5px 20px}
-.logo{
- font-size:clamp(23px,5vw,36px);font-weight:1000;
- background:linear-gradient(90deg,#00f0ff,#b67aff,#ff65c8);
- -webkit-background-clip:text;color:transparent;
- filter:drop-shadow(0 0 13px #00dfff50);
-}
+.logo{font-size:clamp(23px,5vw,36px);font-weight:1000;background:linear-gradient(90deg,#00f0ff,#b67aff,#ff65c8);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 13px #00dfff50)}
 .subtitle{color:var(--muted);font-size:12px;margin-top:10px}
-.status{
- display:inline-flex;align-items:center;gap:8px;
- border:1px solid #00eaaa50;border-radius:30px;
- padding:8px 14px;margin-top:15px;
- background:#00eaaa0b;color:#69ffcb;font-size:11px;
-}
-.dot{
- width:8px;height:8px;background:var(--green);
- border-radius:50%;box-shadow:0 0 12px var(--green);
- animation:pulse 1.3s infinite;
-}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #00eaaa50;border-radius:30px;padding:8px 14px;margin-top:15px;background:#00eaaa0b;color:#69ffcb;font-size:11px}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);animation:pulse 1.3s infinite}
 @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
-.card{
- background:linear-gradient(145deg,#141a35ed,#0d1025ed);
- border:1px solid #6974ad35;border-radius:19px;
- padding:17px;margin:13px 0;
- box-shadow:0 12px 35px #0007,inset 0 1px #ffffff08;
- backdrop-filter:blur(12px);
-}
-.card-title{
- display:flex;align-items:center;gap:9px;
- font-size:15px;font-weight:bold;margin-bottom:15px;
-}
+.card{background:linear-gradient(145deg,#141a35ed,#0d1025ed);border:1px solid #6974ad35;border-radius:19px;padding:17px;margin:13px 0;box-shadow:0 12px 35px #0007,inset 0 1px #ffffff08;backdrop-filter:blur(12px)}
+.card-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:bold;margin-bottom:15px}
 .card-title span{color:var(--cyan)}
-.hero{
- text-align:center;padding:23px 15px;
- border-color:#00eaff55;
- background:linear-gradient(135deg,#10213b,#17102e);
-}
+.hero{text-align:center;padding:23px 15px;border-color:#00eaff55;background:linear-gradient(135deg,#10213b,#17102e)}
 .hero-label{color:#aab8e6;font-size:12px}
-.hero-value{
- font-size:clamp(34px,9vw,54px);font-weight:1000;
- color:var(--cyan);text-shadow:0 0 22px #00eaff80;
- margin:14px 0;
-}
+.hero-value{font-size:clamp(34px,9vw,54px);font-weight:1000;color:var(--cyan);text-shadow:0 0 22px #00eaff80;margin:14px 0}
 .hero-note{font-size:11px;color:var(--muted);line-height:2}
 .input-row{display:flex;gap:9px}
-input{
- min-width:0;flex:1;background:#080d20;
- border:1px solid #56618c80;border-radius:12px;
- padding:15px;color:white;font-size:18px;
- outline:none;text-align:center;
-}
-input:focus{border-color:var(--cyan);box-shadow:0 0 15px #00eaff25}
-button{
- border:0;border-radius:12px;padding:13px 18px;
- font-weight:bold;font-family:inherit;cursor:pointer;
- color:#06101b;background:linear-gradient(110deg,#00eaff,#8b8bff);
- transition:.2s;
-}
+input,textarea{min-width:0;width:100%;background:#080d20;border:1px solid #56618c80;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none;font-family:Tahoma}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 15px #00eaff25}
+#multiplierInput{text-align:center;font-size:18px}
+button{border:0;border-radius:12px;padding:13px 18px;font-weight:bold;font-family:inherit;cursor:pointer;color:#06101b;background:linear-gradient(110deg,#00eaff,#8b8bff);transition:.2s}
 button:active{transform:scale(.96)}
-button:disabled{opacity:.5;cursor:not-allowed}
 .primary{min-width:105px}
-.secondary{
- background:#202747;color:#dce4ff;
- border:1px solid #6674a855;
-}
+.secondary{background:#202747;color:#dce4ff;border:1px solid #6674a855}
 .danger{background:#492039;color:#ff9bcf;border:1px solid #ff4cbd55}
-.message{font-size:12px;min-height:22px;margin-top:10px;color:var(--green)}
-.stats{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-}
-.stat{
- background:#090e22;border:1px solid #6570a530;
- border-radius:14px;padding:14px 8px;text-align:center;
-}
+.message{font-size:12px;min-height:22px;margin-top:10px;color:var(--green);line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#090e22;border:1px solid #6570a530;border-radius:14px;padding:14px 8px;text-align:center}
 .stat small{display:block;color:var(--muted);font-size:11px}
-.stat strong{display:block;font-size:22px;margin-top:9px;color:#fff}
+.stat strong{display:block;font-size:21px;margin-top:9px;color:#fff;overflow-wrap:anywhere}
 .stat:nth-child(2) strong{color:var(--cyan)}
 .stat:nth-child(3) strong{color:var(--pink)}
 .stat:nth-child(4) strong{color:var(--green)}
-.ai-box{
- border:1px solid #a66bff65;
- background:linear-gradient(135deg,#1b1235,#0c1830);
- border-radius:17px;padding:16px;
-}
+.ai-box{border:1px solid #a66bff65;background:linear-gradient(135deg,#1b1235,#0c1830);border-radius:17px;padding:16px}
 .ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ai-name{font-weight:bold;color:#d9baff}
 .ai-status{font-size:10px;color:#6effc7}
-.scan{
- height:5px;background:#272344;border-radius:10px;
- overflow:hidden;margin:15px 0;
-}
-.scan span{
- display:block;height:100%;width:35%;
- background:linear-gradient(90deg,#00eaff,#bd67ff);
- box-shadow:0 0 12px #00eaff;
- animation:scan 2.5s ease-in-out infinite alternate;
-}
+.scan{height:5px;background:#272344;border-radius:10px;overflow:hidden;margin:15px 0}
+.scan span{display:block;height:100%;width:35%;background:linear-gradient(90deg,#00eaff,#bd67ff);box-shadow:0 0 12px #00eaff;animation:scan 2.5s ease-in-out infinite alternate}
 @keyframes scan{to{width:95%}}
 .ai-result{font-size:12px;line-height:2.2;color:#d4d9f5}
 .ai-result b{color:var(--cyan)}
 .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .ai-item{background:#080d20;border-radius:10px;padding:10px;font-size:11px;color:var(--muted)}
 .ai-item b{display:block;color:#fff;font-size:15px;margin-top:5px}
-canvas{
- width:100%;height:220px;display:block;
- background:#080d20;border-radius:12px;
-}
+.reference{border:1px solid #00eaff55;background:linear-gradient(135deg,#10253b,#15112d);border-radius:16px;padding:16px;margin-top:14px}
+.reference h3{font-size:14px;color:#8cefff;margin:0 0 10px}
+.reference-value{font-size:35px;font-weight:bold;color:#fff;text-shadow:0 0 15px #00eaff55;margin:10px 0}
+.reference p{font-size:11px;color:#bbc5e8;line-height:2;margin:5px 0}
+canvas{width:100%;height:220px;display:block;background:#080d20;border-radius:12px}
 .history{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
- background:#0a1025;border:1px solid #4b5c8a;
- padding:9px 12px;border-radius:10px;font-size:12px;
- color:#dce7ff;
-}
+.chip{background:#0a1025;border:1px solid #4b5c8a;padding:9px 12px;border-radius:10px;font-size:12px;color:#dce7ff}
 .chip.high{border-color:#00eaaa;color:#7affc6}
 .chip.low{border-color:#ff5a9e;color:#ff9ac4}
 .empty{font-size:12px;color:var(--muted);text-align:center;padding:20px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .actions button{flex:1;min-width:110px;font-size:11px}
-.note{
- color:#aab2d1;font-size:10px;line-height:2.1;
- text-align:center;margin-top:20px;
-}
+.ticket-list{display:grid;gap:9px;margin-top:14px}
+.ticket{background:#090e22;border:1px solid #6570a540;border-radius:12px;padding:12px}
+.ticket strong{color:#bda0ff;font-size:12px}
+.ticket p{font-size:12px;line-height:2;color:#dce3ff;overflow-wrap:anywhere}
+.ticket small{color:#8994b8;font-size:10px}
+.note{color:#aab2d1;font-size:10px;line-height:2.1;text-align:center;margin-top:20px}
 footer{text-align:center;color:#697497;font-size:10px;margin-top:24px}
-@media(min-width:650px){
- .stats{grid-template-columns:repeat(4,1fr)}
- .layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
- .layout .card{margin:0}
-}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layout .card{margin:0}}
 </style>
 </head>
-
 <body>
 <div id="floating"></div>
-
 <div class="app">
 <header>
  <div class="logo">AMIR🫰🏻MAHI</div>
- <div style="font-size:13px;color:#d9d4ff;margin-top:9px;font-weight:bold">
- ANALYZER AI PRO PLUS
- </div>
+ <div style="font-size:13px;color:#d9d4ff;margin-top:9px;font-weight:bold">ANALYZER AI PRO PLUS</div>
  <div class="subtitle">سامانه تحلیل آماری و بررسی الگوهای ضرایب</div>
  <div class="status"><span class="dot"></span> موتور تحلیل آماری فعال است</div>
 </header>
 
 <section class="card hero">
- <div class="hero-label">میانگین تاریخی ضرایب ثبت‌شده</div>
+ <div class="hero-label">مرجع آماری مقاوم بر اساس داده‌های ثبت‌شده</div>
  <div class="hero-value" id="heroAverage">—</div>
- <div class="hero-note" id="heroNote">
- پس از ثبت داده‌ها، محاسبات آماری اینجا نمایش داده می‌شود.
- </div>
+ <div class="hero-note" id="heroNote">با ثبت ضرایب، محاسبات آماری نمایش داده می‌شود.</div>
 </section>
 
 <section class="card">
  <div class="card-title"><span>✦</span> ثبت ضریب جدید</div>
  <form id="entryForm">
   <div class="input-row">
-   <input id="multiplierInput" type="text" inputmode="decimal"
-    autocomplete="off" placeholder="مثلاً 2.45" aria-label="ضریب جدید">
-   <button class="primary" id="addBtn" type="submit">ثبت ضریب</button>
+   <input id="multiplierInput" type="text" inputmode="decimal" autocomplete="off" placeholder="مثلاً 2.45">
+   <button class="primary" type="submit">ثبت ضریب</button>
   </div>
  </form>
  <div class="message" id="message" aria-live="polite"></div>
@@ -214,29 +110,35 @@ footer{text-align:center;color:#697497;font-size:10px;margin-top:24px}
  <div class="card-title"><span>◈</span> آمار و محاسبات</div>
  <div class="stats">
   <div class="stat"><small>تعداد ضرایب</small><strong id="total">۰</strong></div>
-  <div class="stat"><small>میانگین</small><strong id="average">—</strong></div>
+  <div class="stat"><small>میانگین کل</small><strong id="average">—</strong></div>
   <div class="stat"><small>بیشترین ضریب</small><strong id="maximum">—</strong></div>
   <div class="stat"><small>کمترین ضریب</small><strong id="minimum">—</strong></div>
  </div>
 </section>
 
 <section class="card">
- <div class="card-title"><span>✧</span> AI ANALYSIS ENGINE</div>
+ <div class="card-title"><span>✧</span> AI MULTI-LAYER ANALYSIS</div>
  <div class="ai-box">
   <div class="ai-head">
-   <div class="ai-name">موتور محاسبات هوشمند</div>
+   <div class="ai-name">موتور محاسبات چندلایه</div>
    <div class="ai-status" id="engineStatus">● آماده تحلیل</div>
   </div>
   <div class="scan"><span></span></div>
-  <div class="ai-result" id="aiResult">
-   منتظر ثبت ضرایب هستم تا میانگین، پراکندگی، توالی و روند داده‌ها را بررسی کنم.
-  </div>
+  <div class="ai-result" id="aiResult">منتظر ثبت داده‌ها برای تحلیل آماری هستم.</div>
   <div class="ai-grid">
    <div class="ai-item">میانه ضرایب<b id="median">—</b></div>
    <div class="ai-item">انحراف معیار<b id="deviation">—</b></div>
+   <div class="ai-item">میانگین ۲۰ ثبت آخر<b id="recentAvg">—</b></div>
+   <div class="ai-item">میانگین مقاوم<b id="robust">—</b></div>
    <div class="ai-item">آخرین ضریب<b id="lastValue">—</b></div>
-   <div class="ai-item">تغییر نسبت به میانگین<b id="lastDiff">—</b></div>
+   <div class="ai-item">نوسان داده‌ها<b id="volatility">—</b></div>
   </div>
+ </div>
+ <div class="reference">
+  <h3>مرجع آماری متعادل</h3>
+  <div class="reference-value" id="referenceValue">—</div>
+  <p id="referenceRange">برای محاسبه به داده‌های ثبت‌شده نیاز است.</p>
+  <p id="referenceExplanation">این عدد خلاصه‌ای از تاریخچه است و پیش‌بینی نتیجه دور بعد نیست.</p>
  </div>
 </section>
 
@@ -253,9 +155,7 @@ footer{text-align:center;color:#697497;font-size:10px;margin-top:24px}
 
 <section class="card">
  <div class="card-title"><span>◷</span> تاریخچه ثبت ضرایب</div>
- <div id="history" class="history">
-  <div class="empty">هنوز ضریبی ثبت نشده است.</div>
- </div>
+ <div id="history" class="history"><div class="empty">هنوز ضریبی ثبت نشده است.</div></div>
  <div class="actions" style="margin-top:15px">
   <button class="secondary" id="exportBtn" type="button">خروجی پشتیبان</button>
   <button class="secondary" id="importBtn" type="button">ورود پشتیبان</button>
@@ -264,300 +164,258 @@ footer{text-align:center;color:#697497;font-size:10px;margin-top:24px}
  <input id="fileInput" type="file" accept=".json,application/json" hidden>
 </section>
 
-<div class="note">
- این سامانه ابزار ثبت و تحلیل آماری داده‌های گذشته است.
- ضرایب بازی‌های تصادفی ممکن است مستقل از نتایج قبلی باشند؛
- هیچ محاسبه‌ای نتیجه دور بعد یا سود را تضمین نمی‌کند.
-</div>
+<section class="card" id="support">
+ <div class="card-title"><span>✉</span> پشتیبانی و ارسال تیکت</div>
+ <p style="font-size:11px;color:#aab2d1;line-height:2">اگر مشکلی در سایت داری یا پیشنهادی برای ارتقا داری، پیام خودت را ثبت کن.</p>
+ <form id="ticketForm">
+  <input id="ticketTitle" maxlength="100" placeholder="عنوان تیکت">
+  <textarea id="ticketMessage" rows="4" maxlength="2000" placeholder="متن پیام خود را بنویس..." style="margin-top:10px;resize:vertical"></textarea>
+  <button type="submit" style="width:100%;margin-top:10px">ارسال و ثبت تیکت</button>
+ </form>
+ <div class="message" id="ticketNotice" aria-live="polite"></div>
+ <div class="ticket-list" id="ticketList"><div class="empty">هنوز تیکتی ثبت نشده است.</div></div>
+</section>
 
+<div class="note">
+ این سامانه تحلیل توصیفی و آماری داده‌های گذشته را انجام می‌دهد.
+ بازی‌های تصادفی ممکن است در هر دور نتیجه‌ای مستقل داشته باشند؛
+ هیچ الگوریتمی نتیجه دور بعد یا سود را تضمین نمی‌کند.
+</div>
 <footer>AMIR🫰🏻MAHI • ANALYZER AI PRO PLUS</footer>
 </div>
 
 <script>
 "use strict";
+const STORAGE_KEY="amirrsayi_crash_v1";
+const TICKET_KEY="amirrsayi_tickets_v1";
+const $=id=>document.getElementById(id);
 
-const STORAGE_KEY = "amirrsayi_crash_v1";
-
-const $ = id => document.getElementById(id);
-
-function toEnglishDigits(value){
- const fa="۰۱۲۳۴۵۶۷۸۹", ar="٠١٢٣٤٥٦٧٨٩";
- return String(value)
-  .replace(/[۰-۹]/g,d=>fa.indexOf(d))
-  .replace(/[٠-٩]/g,d=>ar.indexOf(d))
-  .replace(/٫/g,".")
-  .replace(/,/g,".");
+function englishDigits(v){
+ const fa="۰۱۲۳۴۵۶۷۸۹",ar="٠١٢٣٤٥٦٧٨٩";
+ return String(v).replace(/[۰-۹]/g,d=>fa.indexOf(d))
+ .replace(/[٠-٩]/g,d=>ar.indexOf(d)).replace(/٫/g,".").replace(/,/g,".");
 }
-
-function readData(){
+function loadMultipliers(){
  try{
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(!raw)return [];
-  const parsed=JSON.parse(raw);
-  if(!Array.isArray(parsed))return [];
-  return parsed.map(item=>{
-   if(typeof item==="number")return item;
-   if(typeof item==="string")return Number(toEnglishDigits(item));
-   return Number(item?.value ?? item?.multiplier);
-  }).filter(n=>Number.isFinite(n)&&n>=1);
+  const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  if(!Array.isArray(a))return [];
+  return a.map(x=>Number(typeof x==="object"?(x.value??x.multiplier):englishDigits(x)))
+   .filter(x=>Number.isFinite(x)&&x>=1&&x<=1000000);
  }catch(e){return []}
 }
-
-let data=readData();
-
-function saveData(){
+function loadTickets(){
  try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  return true;
- }catch(e){
-  showMessage("ذخیره‌سازی مرورگر با مشکل روبه‌رو شد.","#ff83b5");
-  return false;
- }
+  const a=JSON.parse(localStorage.getItem(TICKET_KEY)||"[]");
+  return Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[];
+ }catch(e){return []}
 }
+let data=loadMultipliers();
+let tickets=loadTickets();
 
-function showMessage(text,color){
- $("message").textContent=text;
- $("message").style.color=color||"var(--green)";
+function notify(id,msg,color){
+ $(id).textContent=msg;
+ $(id).style.color=color||"var(--green)";
 }
-
+function saveMultipliers(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));return true}
+ catch(e){notify("message","ذخیره‌سازی مرورگر با مشکل روبه‌رو شد.","#ff83b5");return false}
+}
+function saveTickets(){
+ try{localStorage.setItem(TICKET_KEY,JSON.stringify(tickets));return true}
+ catch(e){notify("ticketNotice","ذخیره تیکت در مرورگر ناموفق بود.","#ff83b5");return false}
+}
 function fmt(n){
- return Number(n).toLocaleString("en-US",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- })+"x";
+ return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"x";
 }
-
-function average(arr){
- return arr.reduce((a,b)=>a+b,0)/arr.length;
-}
-
-function median(arr){
- const s=[...arr].sort((a,b)=>a-b);
- const m=Math.floor(s.length/2);
+function mean(a){return a.reduce((s,x)=>s+x,0)/a.length}
+function median(a){
+ const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);
  return s.length%2?s[m]:(s[m-1]+s[m])/2;
 }
-
-function standardDeviation(arr){
- const avg=average(arr);
- return Math.sqrt(average(arr.map(x=>(x-avg)**2)));
+function deviation(a){
+ const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)));
 }
-
+function quantile(a,q){
+ const s=[...a].sort((x,y)=>x-y);
+ const p=(s.length-1)*q,lo=Math.floor(p),hi=Math.ceil(p);
+ return s[lo]+(s[hi]-s[lo])*(p-lo);
+}
+function robustMean(a){
+ const s=[...a].sort((x,y)=>x-y);
+ if(s.length<5)return median(s);
+ const cut=Math.floor(s.length*.1);
+ return mean(s.slice(cut,s.length-cut));
+}
+function calculate(){
+ if(!data.length)return null;
+ const recent=data.slice(-20);
+ const avg=mean(data);
+ const med=median(data);
+ const robust=robustMean(data);
+ const recentMean=mean(recent);
+ const sd=deviation(data);
+ const q1=quantile(data,.25),q3=quantile(data,.75);
+ // ترکیب خلاصه‌های تاریخی؛ این مقدار پیش‌بینی دور بعد نیست.
+ const reference=.4*robust+.3*med+.2*avg+.1*recentMean;
+ return {avg,med,robust,recentMean,sd,q1,q3,reference};
+}
 function addMultiplier(value){
- const normalized=toEnglishDigits(value).trim();
- if(!normalized){
-  showMessage("اول یک ضریب وارد کن.");
-  return false;
+ const v=englishDigits(value).trim();
+ if(!v){notify("message","اول یک ضریب وارد کن.");return}
+ if(!/^\d+(\.\d{1,4})?$/.test(v)){
+  notify("message","عدد معتبر نیست؛ مثال: 2.45","#ff83b5");return;
  }
- if(!/^\d+(\.\d{1,4})?$/.test(normalized)){
-  showMessage("عدد واردشده معتبر نیست؛ مثال: 2.45","#ff83b5");
-  return false;
- }
- const n=Number(normalized);
+ const n=Number(v);
  if(!Number.isFinite(n)||n<1||n>1000000){
-  showMessage("ضریب باید حداقل 1 و در محدوده مجاز باشد.","#ff83b5");
-  return false;
+  notify("message","ضریب باید حداقل 1 باشد و در محدوده مجاز قرار بگیرد.","#ff83b5");return;
  }
  data.push(n);
- if(!saveData()){
-  data.pop();
-  return false;
- }
+ if(!saveMultipliers()){data.pop();return}
  $("multiplierInput").value="";
- showMessage("✓ ضریب "+fmt(n)+" با موفقیت ثبت شد.");
+ notify("message","✓ ضریب "+fmt(n)+" با موفقیت ثبت شد.");
  render();
- return true;
 }
-
-$("entryForm").addEventListener("submit",function(event){
- event.preventDefault();
- addMultiplier($("multiplierInput").value);
+$("entryForm").addEventListener("submit",e=>{
+ e.preventDefault();addMultiplier($("multiplierInput").value);
 });
 
 function render(){
  const count=data.length;
  $("total").textContent=count.toLocaleString("fa-IR");
-
  if(!count){
-  ["average","maximum","minimum","median","deviation","lastValue","lastDiff"]
-   .forEach(id=>$(id).textContent="—");
+  ["average","maximum","minimum","median","deviation","recentAvg","robust","lastValue","volatility","referenceValue"].forEach(id=>$(id).textContent="—");
   $("heroAverage").textContent="—";
   $("heroNote").textContent="برای شروع، اولین ضریب را ثبت کن.";
-  $("aiResult").textContent="داده‌ای برای تحلیل وجود ندارد. منتظر ثبت ضرایب هستم.";
+  $("aiResult").textContent="داده‌ای برای تحلیل وجود ندارد.";
   $("engineStatus").textContent="● آماده دریافت داده";
+  $("referenceRange").textContent="برای محاسبه به داده‌های ثبت‌شده نیاز است.";
+  $("referenceExplanation").textContent="این عدد خلاصه‌ای از تاریخچه است، نه پیش‌بینی نتیجه بعدی.";
   $("history").innerHTML='<div class="empty">هنوز ضریبی ثبت نشده است.</div>';
-  drawChart($("chart"),[]);
-  drawDistribution();
-  return;
+  drawChart($("chart"),[]);drawDistribution();return;
  }
-
- const avg=average(data);
- const med=median(data);
- const dev=standardDeviation(data);
- const max=Math.max(...data);
- const min=Math.min(...data);
- const last=data[data.length-1];
- const diff=last-avg;
-
- $("average").textContent=fmt(avg);
- $("maximum").textContent=fmt(max);
- $("minimum").textContent=fmt(min);
- $("median").textContent=fmt(med);
- $("deviation").textContent=fmt(dev);
+ const c=calculate(),last=data.at(-1);
+ $("average").textContent=fmt(c.avg);
+ $("maximum").textContent=fmt(Math.max(...data));
+ $("minimum").textContent=fmt(Math.min(...data));
+ $("median").textContent=fmt(c.med);
+ $("deviation").textContent=fmt(c.sd);
+ $("recentAvg").textContent=fmt(c.recentMean);
+ $("robust").textContent=fmt(c.robust);
  $("lastValue").textContent=fmt(last);
- $("lastDiff").textContent=(diff>0?"+":"")+fmt(Math.abs(diff));
- $("heroAverage").textContent=fmt(avg);
- $("heroNote").textContent="بر اساس "+count+" ضریب ثبت‌شده در همین مرورگر.";
+ $("volatility").textContent=c.avg?((c.sd/c.avg)*100).toFixed(1)+"٪":"—";
+ $("heroAverage").textContent=fmt(c.reference);
+ $("heroNote").textContent="مرجع ترکیبی از "+count+" ضریب ثبت‌شده؛ نه تخمین تضمینی دور بعد.";
+ $("referenceValue").textContent=fmt(c.reference);
+ $("referenceRange").textContent="میانه تاریخی: "+fmt(c.med)+" | بازه بین چارکی: "+fmt(c.q1)+" تا "+fmt(c.q3);
+ $("referenceExplanation").textContent="این مرجع با ترکیب میانگین مقاوم، میانه، میانگین کل و داده‌های اخیر محاسبه شده است. بازه بین چارکی فقط پراکندگی ۵۰٪ میانی داده‌های گذشته را نشان می‌دهد.";
+ $("engineStatus").textContent="● بررسی "+count+" داده تکمیل شد";
 
- $("engineStatus").textContent="● تحلیل "+count+" داده تکمیل شد";
+ let msg="تحلیل "+count+" داده انجام شد. مرجع ترکیبی "+fmt(c.reference)+" است. ";
+ msg+="میانه "+fmt(c.med)+" و میانگین مقاوم "+fmt(c.robust)+" محاسبه شد. ";
+ msg+="نوسان نسبی تاریخی "+((c.avg?c.sd/c.avg*100:0).toFixed(1))+" درصد است. ";
+ if(count>=5){
+  const high=Math.max(...data);
+  if(last===high&&last>c.q3)msg+="آخرین ثبت در محدوده بالای داده‌های تاریخی قرار دارد؛ اما این موضوع به‌تنهایی نشانه ریزش بعدی نیست. ";
+  else msg+="آخرین ثبت در کنار کل توزیع تاریخی بررسی شد؛ یک عدد به‌تنهایی مبنای نتیجه‌گیری قرار نگرفت. ";
+ }else msg+="برای بررسی بهتر شکل توزیع، ثبت داده‌های بیشتری لازم است. ";
+ msg+="نتیجه دور بعد از این داده‌ها قابل تضمین نیست.";
+ $("aiResult").textContent=msg;
 
- let description="موتور تحلیل، داده‌های ثبت‌شده را بررسی کرد. ";
- description+="میانه "+fmt(med)+" و میانگین "+fmt(avg)+" است. ";
- description+="پراکندگی آماری داده‌ها "+fmt(dev)+" محاسبه شد. ";
-
- if(count>=3){
-  const recent=data.slice(-3);
-  const recentAvg=average(recent);
-  description+="میانگین سه ثبت آخر "+fmt(recentAvg)+" است. ";
-  if(recentAvg>avg*1.25)description+="میانگین سه ثبت آخر بالاتر از میانگین کل داده‌هاست. ";
-  else if(recentAvg<avg*.75)description+="میانگین سه ثبت آخر پایین‌تر از میانگین کل داده‌هاست. ";
-  else description+="میانگین سه ثبت آخر نزدیک به میانگین کل داده‌هاست. ";
- }else{
-  description+="برای بررسی روند، داده‌های بیشتری لازم است. ";
- }
- description+="این مقایسه توصیفی است و نتیجه دور بعد را پیش‌بینی نمی‌کند.";
- $("aiResult").textContent=description;
-
- const history=$("history");
- history.innerHTML="";
+ const history=$("history");history.innerHTML="";
  data.slice().reverse().forEach((n,i)=>{
-  const chip=document.createElement("div");
-  chip.className="chip "+(n>=2?"high":"low");
-  chip.textContent=fmt(n)+"  •  "+(count-i).toLocaleString("fa-IR");
-  history.appendChild(chip);
+  const el=document.createElement("div");
+  el.className="chip "+(n>=2?"high":"low");
+  el.textContent=fmt(n)+" • "+(count-i).toLocaleString("fa-IR");
+  history.appendChild(el);
  });
-
- drawChart($("chart"),data);
- drawDistribution();
+ drawChart($("chart"),data);drawDistribution();
 }
-
 function drawChart(canvas,arr){
- const ctx=canvas.getContext("2d");
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
- ctx.strokeStyle="#26304f";ctx.lineWidth=1;
- for(let i=1;i<=4;i++){
-  const y=i*h/5;
-  ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-12,y);ctx.stroke();
- }
- if(!arr.length){
-  ctx.fillStyle="#8792b5";ctx.font="18px Tahoma";
-  ctx.textAlign="center";ctx.fillText("منتظر ثبت ضریب",w/2,h/2);
-  return;
- }
- const shown=arr.slice(-35);
- const max=Math.max(3,...shown);
- const min=1;
- const xStep=(w-60)/Math.max(1,shown.length-1);
- const yPos=n=>h-25-((n-min)/(max-min))*(h-55);
- ctx.strokeStyle="#00eaff";ctx.lineWidth=4;
- ctx.shadowColor="#00eaff";ctx.shadowBlur=12;
- ctx.beginPath();
- shown.forEach((n,i)=>{
-  const x=35+i*xStep,y=yPos(n);
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
- });
+ const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle="#26304f";ctx.lineWidth=1;
+ for(let i=1;i<=4;i++){const y=i*h/5;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-12,y);ctx.stroke()}
+ if(!arr.length){ctx.fillStyle="#8792b5";ctx.font="18px Tahoma";ctx.textAlign="center";ctx.fillText("منتظر ثبت ضریب",w/2,h/2);return}
+ const a=arr.slice(-35),max=Math.max(3,...a),min=1;
+ const step=(w-60)/Math.max(1,a.length-1),yp=n=>h-25-((n-min)/(max-min))*(h-55);
+ ctx.strokeStyle="#00eaff";ctx.lineWidth=4;ctx.shadowColor="#00eaff";ctx.shadowBlur=12;ctx.beginPath();
+ a.forEach((n,i)=>{const x=35+i*step,y=yp(n);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
  ctx.stroke();ctx.shadowBlur=0;
- shown.forEach((n,i)=>{
-  ctx.beginPath();ctx.arc(35+i*xStep,yPos(n),4,0,Math.PI*2);
-  ctx.fillStyle="#c58aff";ctx.fill();
+ a.forEach((n,i)=>{ctx.beginPath();ctx.arc(35+i*step,yp(n),4,0,Math.PI*2);ctx.fillStyle="#c58aff";ctx.fill()});
+}
+function drawDistribution(){
+ const canvas=$("distribution"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const bins=[{l:"1-2",a:1,b:2},{l:"2-5",a:2,b:5},{l:"5-10",a:5,b:10},{l:"10-20",a:10,b:20},{l:"20+",a:20,b:Infinity}];
+ const counts=bins.map(b=>data.filter(n=>n>=b.a&&n<b.b).length),max=Math.max(1,...counts),slot=w/bins.length;
+ bins.forEach((b,i)=>{
+  const bh=counts[i]/max*(h-75),x=i*slot+slot*.2,bw=slot*.6;
+  ctx.fillStyle="#a66bff";ctx.shadowColor="#a66bff";ctx.shadowBlur=10;
+  ctx.fillRect(x,h-42-bh,bw,bh);ctx.shadowBlur=0;
+  ctx.fillStyle="#e1e6ff";ctx.font="17px Tahoma";ctx.textAlign="center";
+  ctx.fillText(String(counts[i]),x+bw/2,h-50-bh);
+  ctx.fillStyle="#aab2d1";ctx.font="14px Tahoma";ctx.fillText(b.l,x+bw/2,h-15);
  });
 }
 
-function drawDistribution(){
- const canvas=$("distribution");
- const ctx=canvas.getContext("2d");
- const w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);
- const bins=[
-  {label:"1 تا 2",min:1,max:2},
-  {label:"2 تا 5",min:2,max:5},
-  {label:"5 تا 10",min:5,max:10},
-  {label:"10 تا 20",min:10,max:20},
-  {label:"20+",min:20,max:Infinity}
- ];
- const counts=bins.map(b=>data.filter(n=>n>=b.min&&n<b.max).length);
- const max=Math.max(1,...counts);
- const slot=w/bins.length;
- bins.forEach((b,i)=>{
-  const barH=(counts[i]/max)*(h-75);
-  const x=i*slot+slot*.2;
-  const bw=slot*.6;
-  ctx.fillStyle="#a66bff";
-  ctx.shadowColor="#a66bff";ctx.shadowBlur=10;
-  ctx.fillRect(x,h-42-barH,bw,barH);
-  ctx.shadowBlur=0;
-  ctx.fillStyle="#e1e6ff";ctx.font="17px Tahoma";
-  ctx.textAlign="center";
-  ctx.fillText(String(counts[i]),x+bw/2,h-50-barH);
-  ctx.fillStyle="#aab2d1";ctx.font="14px Tahoma";
-  ctx.fillText(b.label,x+bw/2,h-15);
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function renderTickets(){
+ const box=$("ticketList");
+ if(!tickets.length){box.innerHTML='<div class="empty">هنوز تیکتی ثبت نشده است.</div>';return}
+ box.innerHTML="";
+ tickets.forEach(t=>{
+  const el=document.createElement("div");el.className="ticket";
+  el.innerHTML="<strong>"+escapeHTML(t.id||"تیکت")+"</strong><p>"+escapeHTML(t.title)+"</p><p>"+escapeHTML(t.message)+"</p><small>"+escapeHTML(t.date||"")+"</small>";
+  box.appendChild(el);
  });
 }
+$("ticketForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const title=$("ticketTitle").value.trim(),message=$("ticketMessage").value.trim();
+ if(!title||!message){notify("ticketNotice","لطفاً عنوان و متن پیام را کامل کن.","#ff83b5");return}
+ const ticket={id:"AMR-"+String(Date.now()).slice(-8),title,message,date:new Date().toLocaleString("fa-IR")};
+ tickets.unshift(ticket);
+ if(!saveTickets()){tickets.shift();return}
+ $("ticketTitle").value="";$("ticketMessage").value="";
+ notify("ticketNotice","تیکت ثبت شد. کد پیگیری: "+ticket.id);
+ renderTickets();
+});
 
 $("clearBtn").addEventListener("click",()=>{
  if(!confirm("تمام ضرایب ثبت‌شده پاک شوند؟"))return;
- const old=[...data];
- data=[];
- if(!saveData()){data=old;return}
- showMessage("اطلاعات ثبت‌شده پاک شد.");
- render();
+ const old=[...data];data=[];
+ if(!saveMultipliers()){data=old;return}
+ notify("message","اطلاعات ضرایب پاک شد.");render();
 });
-
 $("exportBtn").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify({
-  app:"AMIR MAHI ANALYZER",
-  version:1,
-  data:data
- },null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="amir-mahi-backup.json";
- a.click();
- URL.revokeObjectURL(url);
- showMessage("فایل پشتیبان آماده شد.");
+ const blob=new Blob([JSON.stringify({app:"AMIR MAHI ANALYZER",version:2,data,tickets},null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="amir-mahi-backup.json";a.click();URL.revokeObjectURL(url);
+ notify("message","فایل پشتیبان ضرایب و تیکت‌ها آماده شد.");
 });
-
 $("importBtn").addEventListener("click",()=>$("fileInput").click());
-
 $("fileInput").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
+ const file=e.target.files[0];if(!file)return;
  try{
   const obj=JSON.parse(await file.text());
   const incoming=Array.isArray(obj)?obj:obj.data;
-  if(!Array.isArray(incoming))throw new Error("invalid");
-  const cleaned=incoming.map(x=>Number(toEnglishDigits(
-   typeof x==="object"?(x.value??x.multiplier):x
-  ))).filter(n=>Number.isFinite(n)&&n>=1&&n<=1000000);
+  if(!Array.isArray(incoming))throw Error("bad");
+  const cleaned=incoming.map(x=>Number(englishDigits(typeof x==="object"?(x.value??x.multiplier):x))).filter(n=>Number.isFinite(n)&&n>=1&&n<=1000000);
+  const oldData=[...data],oldTickets=[...tickets];
   if(!confirm(cleaned.length+" ضریب وارد شود؟"))return;
-  const old=[...data];
   data=cleaned;
-  if(!saveData())data=old;
-  else{
-   showMessage("پشتیبان با موفقیت وارد شد.");
-   render();
-  }
- }catch(err){
-  showMessage("فایل پشتیبان معتبر نیست.","#ff83b5");
- }
+  if(Array.isArray(obj.tickets))tickets=obj.tickets;
+  if(!saveMultipliers()||!saveTickets()){data=oldData;tickets=oldTickets;saveMultipliers();saveTickets();return}
+  render();renderTickets();notify("message","پشتیبان وارد شد.");
+ }catch(err){notify("message","فایل پشتیبان معتبر نیست.","#ff83b5")}
  e.target.value="";
 });
 
 function createFloatingNumbers(){
- const layer=$("floating");
- const values=["1.25x","2.40x","1.08x","5.60x","3.20x","12.5x","1.70x","8.90x","2.10x","24.6x"];
+ const layer=$("floating"),values=["1.25x","2.40x","1.08x","5.60x","3.20x","12.5x","1.70x","8.90x","2.10x","24.6x"];
  for(let i=0;i<24;i++){
-  const el=document.createElement("div");
-  el.className="float-number";
+  const el=document.createElement("div");el.className="float-number";
   el.textContent=values[i%values.length];
   el.style.left=(Math.random()*94)+"%";
   el.style.fontSize=(13+Math.random()*17)+"px";
@@ -566,9 +424,9 @@ function createFloatingNumbers(){
   layer.appendChild(el);
  }
 }
-
 createFloatingNumbers();
 render();
+renderTickets();
 </script>
 </body>
 </html>
