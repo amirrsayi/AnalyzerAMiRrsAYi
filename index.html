@@ -1,73 +1,280 @@
 
-.floating-scene{
- height:175px;
- max-width:360px;
- margin:0 auto 18px;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
- border-radius:25px;
- background:radial-gradient(ellipse,#39245f66,transparent 70%);
-}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080714">
+<title>AMiRrsAYi PRO</title>
 
-.glow-orb{
- position:absolute;
- width:115px;
- height:115px;
- border-radius:50%;
- background:#9863ff25;
- filter:blur(25px);
- animation:orbPulse 3s infinite alternate;
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080714;
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
 }
-
-.center-core{
- position:relative;
- z-index:2;
- width:72px;
- height:72px;
- display:grid;
- place-items:center;
- border-radius:22px;
- border:1px solid #ffd783;
- background:linear-gradient(145deg,#51377b,#141020);
- color:#ffd783;
- font-size:25px;
- font-weight:bold;
- box-shadow:0 0 25px #a77aff88;
- animation:coreFloat 3s ease-in-out infinite;
+body:before{
+ content:"";
+ position:fixed;
+ inset:-50%;
+ background:
+ radial-gradient(circle at 30% 30%,#6724c855,transparent 35%),
+ radial-gradient(circle at 80% 65%,#00c8ff22,transparent 35%);
+ animation:ambient 12s infinite alternate;
+ z-index:-1;
 }
-
-.mult{
- position:absolute;
- padding:9px 12px;
- border-radius:12px;
- font-size:13px;
- font-weight:bold;
+@keyframes ambient{
+ from{transform:translate(-3%,-2%) rotate(0deg)}
+ to{transform:translate(3%,2%) rotate(12deg)}
+}
+.container{max-width:520px;margin:auto;padding:20px}
+.header{text-align:center;padding:25px 0}
+.logo{
+ font-size:29px;font-weight:900;letter-spacing:2px;
+ background:linear-gradient(90deg,#00eaff,#c66bff,#ff42c8);
+ background-clip:text;color:transparent;
+ text-shadow:0 0 25px #a83cff55;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{filter:brightness(1.7)}}
+.subtitle{color:#aaa;font-size:11px;margin-top:10px;letter-spacing:3px}
+.line{
+ height:2px;width:75%;margin:20px auto;
+ background:linear-gradient(90deg,transparent,#a34cff,transparent);
+}
+.card{
+ background:linear-gradient(145deg,#19142b,#100e1d);
+ border:1px solid #ffffff16;
+ border-radius:20px;
+ padding:20px;margin:17px 0;
+ box-shadow:0 10px 35px #0008,0 0 20px #872aff12;
+}
+.section-title{font-size:13px;color:#c9a3ff;margin-bottom:17px}
+.display{
+ text-align:center;
+ padding:28px 10px;
+ border-radius:20px;
+ background:radial-gradient(circle,#38205d,#151024 70%);
+ border:1px solid #a34cff55;
+ position:relative;overflow:hidden;
+}
+.display:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent,#ffffff0c,transparent);
+ transform:translateX(-100%);
+ animation:shine 4s infinite;
+}
+@keyframes shine{to{transform:translateX(100%)}}
+.multiplier{
+ font-size:64px;font-weight:900;color:#fff;
+ text-shadow:0 0 15px #ae64ff,0 0 40px #8e32ff;
  direction:ltr;
- background:#17132bd9;
- border:1px solid #a77aff66;
- color:#c7a8ff;
- box-shadow:0 0 15px #a77aff30;
- animation:floatNumber 3s ease-in-out infinite;
+ transition:.2s;
+}
+.multiplier.pulse{animation:pulse .5s}
+@keyframes pulse{
+ 50%{transform:scale(1.12);color:#64f8ff}
+}
+.status{color:#bba4d7;font-size:12px;margin-top:12px}
+button{
+ border:0;border-radius:13px;padding:14px 18px;
+ font-weight:bold;font-size:13px;cursor:pointer;
+ color:white;transition:.2s;
+}
+button:active{transform:scale(.94)}
+.start{background:linear-gradient(100deg,#853cff,#c43bff);box-shadow:0 0 20px #9b42ff66}
+.stop{background:#29243c;border:1px solid #9c76c9}
+.reset{background:#202d42;border:1px solid #3976a7}
+.buttons{display:flex;gap:9px;margin-top:20px}
+.buttons button{flex:1}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+}
+.stat{
+ background:#ffffff08;border:1px solid #ffffff13;
+ border-radius:14px;padding:15px 5px;text-align:center
+}
+.stat strong{display:block;color:#62eaff;font-size:20px;direction:ltr}
+.stat span{font-size:10px;color:#aaa;display:block;margin-top:8px}
+.history{display:flex;flex-wrap:wrap;gap:8px}
+.item{
+ background:#251b39;border:1px solid #68419b;
+ padding:10px 13px;border-radius:10px;
+ color:#d5a9ff;font-weight:bold;font-size:13px;
+ direction:ltr;
+}
+.item.high{color:#64ffd1;border-color:#1a9c78;background:#12352c}
+.item.low{color:#ffb36b;border-color:#9c632c;background:#392519}
+.progress{
+ height:7px;background:#28223a;border-radius:20px;
+ overflow:hidden;margin-top:15px
+}
+.bar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#713bff,#00eaff);
+ border-radius:20px;transition:width .3s
+}
+.footer{text-align:center;color:#716b83;font-size:10px;padding:25px 0}
+.badge{
+ display:inline-block;background:#25193b;color:#c99aff;
+ padding:7px 13px;border-radius:20px;font-size:10px;
+ margin-bottom:15px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <header class="header">
+  <div class="badge">✦ SPECIAL EDITION ✦</div>
+  <div class="logo">AMiRrsAYi</div>
+  <div class="subtitle">CRASH EXPERIENCE • NEON EDITION</div>
+  <div class="line"></div>
+ </header>
+
+ <div class="card">
+  <div class="section-title">◈ نمایشگر ضریب متحرک</div>
+  <div class="display">
+   <div class="multiplier" id="number">1.00x</div>
+   <div class="status" id="status">آماده شروع نمایش آزمایشی</div>
+  </div>
+  <div class="buttons">
+   <button class="start" onclick="start()">▶ شروع</button>
+   <button class="stop" onclick="pause()">Ⅱ توقف</button>
+   <button class="reset" onclick="reset()">↻ ریست</button>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">◈ داشبورد آماری نمایشی</div>
+  <div class="stats">
+   <div class="stat">
+    <strong id="rounds">0</strong>
+    <span>دور نمایشی</span>
+   </div>
+   <div class="stat">
+    <strong id="peak">1.00x</strong>
+    <span>بیشترین ضریب</span>
+   </div>
+   <div class="stat">
+    <strong id="average">0.00x</strong>
+    <span>میانگین</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">◈ تاریخچه ضرایب آزمایشی</div>
+  <div class="history" id="history">
+   <span style="color:#777;font-size:12px">هنوز داده‌ای ثبت نشده است...</span>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="section-title">◈ اطلاعات سیستم</div>
+  <p style="font-size:12px;color:#aaa;line-height:2.2">
+   وضعیت رابط کاربری:
+   <span style="color:#60ffc6">فعال</span><br>
+   موتور انیمیشن: NEON ENGINE<br>
+   حالت نمایش: آزمایشی و تصادفی<br>
+   مالک رابط: AMiRrsAYi
+  </p>
+ </div>
+
+ <div class="footer">
+  DESIGNED FOR AMiRrsAYi ♥<br><br>
+  این ابزار صرفاً جهت نمایش و آزمایش است.
+  هیچ ضریبی را پیش‌بینی یا تضمین نمی‌کند.
+ </div>
+
+</div>
+
+<script>
+let running=false;
+let timer=null;
+let value=1;
+let rounds=0;
+let peak=1;
+let total=0;
+let history=[];
+
+const number=document.getElementById("number");
+const statusText=document.getElementById("status");
+
+function start(){
+ if(running)return;
+ running=true;
+ statusText.textContent="انیمیشن در حال اجراست...";
+ timer=setInterval(()=>{
+   value += Math.random()*.17 + .01;
+   if(value>15)value=1;
+   update();
+ },150);
 }
 
-.m1{top:15px;left:12%;animation-delay:0s;color:#ffd783}
-.m2{top:22px;right:10%;animation-delay:.7s}
-.m3{bottom:17px;left:8%;animation-delay:1.2s;color:#68f6dc}
-.m4{bottom:13px;right:8%;animation-delay:1.7s;color:#ffd783}
-.m5{top:75px;left:3%;animation-delay:2s}
+function pause(){
+ running=false;
+ clearInterval(timer);
+ statusText.textContent="نمایش متوقف شد";
+}
 
-@keyframes floatNumber{
- 0%,100%{transform:translateY(0) rotate(-3deg);opacity:.75}
- 50%{transform:translateY(-17px) rotate(3deg);opacity:1}
+function reset(){
+ pause();
+ value=1;
+ rounds=0;
+ peak=1;
+ total=0;
+ history=[];
+ number.textContent="1.00x";
+ document.getElementById("rounds").textContent="0";
+ document.getElementById("peak").textContent="1.00x";
+ document.getElementById("average").textContent="0.00x";
+ document.getElementById("history").innerHTML=
+ '<span style="color:#777;font-size:12px">هنوز داده‌ای ثبت نشده است...</span>';
+ document.getElementById("bar").style.width="0%";
+ statusText.textContent="آماده شروع نمایش آزمایشی";
 }
-@keyframes coreFloat{
- 0%,100%{transform:translateY(0) scale(1)}
- 50%{transform:translateY(-7px) scale(1.06)}
+
+function update(){
+ number.textContent=value.toFixed(2)+"x";
+ number.classList.remove("pulse");
+ void number.offsetWidth;
+ number.classList.add("pulse");
+
+ document.getElementById("bar").style.width=
+ Math.min(value/15*100,100)+"%";
+
+ if(value>=15){
+   rounds++;
+   total+=value;
+   peak=Math.max(peak,value);
+   history.unshift(value.toFixed(2));
+   history=history.slice(0,12);
+   renderStats();
+   pause();
+   statusText.textContent="پایان دور نمایشی";
+ }
 }
-@keyframes orbPulse{
- from{transform:scale(.8);opacity:.5}
- to{transform:scale(1.35);opacity:1}
+
+function renderStats(){
+ document.getElementById("rounds").textContent=rounds;
+ document.getElementById("peak").textContent=peak.toFixed(2)+"x";
+ document.getElementById("average").textContent=
+ (total/rounds).toFixed(2)+"x";
+
+ document.getElementById("history").innerHTML=
+ history.map(v=>{
+   let n=parseFloat(v);
+   let cls=n>=5?"high":n<2?"low":"";
+   return `<span class="item ${cls}">${v}x</span>`;
+ }).join("");
 }
+</script>
+</body>
+</html>
