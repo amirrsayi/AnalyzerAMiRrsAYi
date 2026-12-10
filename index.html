@@ -4,87 +4,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090909">
-<title>AMIR🫰🏻MAHI | GOLD EDITION</title>
+<meta name="theme-color" content="#080704">
+<title>AMIR🫰🏻MAHI | GOLD ULTRA PRO PLUS</title>
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#080808;--panel:#15130f;--gold:#e8bd62;
- --gold2:#ffe6a1;--muted:#a99b7e;
- --green:#59e5a5;--red:#ff7189;
+ --bg:#080704;--gold:#e9bd62;--gold2:#ffe9ad;
+ --muted:#a99b7e;--green:#59e5a5;--red:#ff7189;
 }
+html{scroll-behavior:smooth}
 body{
- margin:0;background:radial-gradient(ellipse at top,#29200e,#080808 60%);
- color:#f8efd9;font-family:Tahoma,Arial;min-height:100vh;
+ margin:0;background:#080704;color:#f8efd9;
+ font-family:Tahoma,Arial;min-height:100vh;overflow-x:hidden;
 }
 button,input,textarea{font-family:inherit}
-.app{max-width:950px;margin:auto;padding:14px 13px 45px}
-header{text-align:center;padding:28px 5px}
-.logo{
- font-size:clamp(26px,7vw,39px);font-weight:1000;
- background:linear-gradient(100deg,#a87924,#ffe8a0,#c18b2e);
- -webkit-background-clip:text;color:transparent;
- filter:drop-shadow(0 0 15px #dcae4b65);
+#goldWorld{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ z-index:0;background:
+ radial-gradient(ellipse at 15% 15%,#aa78101b,transparent 42%),
+ radial-gradient(ellipse at 85% 55%,#c18a1818,transparent 43%),
+ radial-gradient(ellipse at 50% 100%,#e0ad3210,transparent 45%);
 }
+#goldWorld:after{
+ content:"";position:absolute;inset:-50%;
+ background:conic-gradient(from 0deg,transparent,#dcae3210,transparent,#ffe3a01a,transparent);
+ animation:worldRotate 35s linear infinite;
+}
+@keyframes worldRotate{to{transform:rotate(360deg)}}
+.float-number{
+ position:absolute;bottom:-90px;white-space:nowrap;
+ color:#f4c968;font-weight:900;
+ text-shadow:0 0 8px #e4ad43,0 0 22px #dca632,0 0 45px #a36a12;
+ opacity:0;animation:riseFast linear infinite;
+}
+@keyframes riseFast{
+ 0%{transform:translateY(0) scale(.7) rotate(-8deg);opacity:0}
+ 12%{opacity:.42}
+ 48%{transform:translateY(-55vh) scale(1.15) rotate(5deg);opacity:.28}
+ 82%{opacity:.35}
+ 100%{transform:translateY(-125vh) scale(.8) rotate(-8deg);opacity:0}
+}
+.float-number.down{
+ bottom:auto;top:-100px;animation:fallFast linear infinite;
+}
+@keyframes fallFast{
+ 0%{transform:translateY(0) scale(.8);opacity:0}
+ 12%{opacity:.36}
+ 55%{transform:translateY(60vh) scale(1.15);opacity:.3}
+ 100%{transform:translateY(125vh) scale(.7);opacity:0}
+}
+.spark{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#ffe5a0;box-shadow:0 0 9px 3px #dba940;
+ animation:sparkMove linear infinite;opacity:0;
+}
+@keyframes sparkMove{
+ 0%,100%{transform:translateY(20px) scale(.2);opacity:0}
+ 30%{opacity:.8}
+ 70%{opacity:.4}
+ 100%{transform:translateY(-130px) scale(1.5);opacity:0}
+}
+.light-beam{
+ position:absolute;width:1px;height:170px;
+ background:linear-gradient(transparent,#f4c35c70,transparent);
+ transform:rotate(35deg);animation:beam 8s ease-in-out infinite;
+ opacity:0;
+}
+@keyframes beam{
+ 0%,100%{opacity:0;transform:translateY(50px) rotate(35deg)}
+ 40%{opacity:.4}
+ 70%{opacity:0;transform:translateY(-80px) rotate(35deg)}
+}
+.app{position:relative;z-index:1;max-width:950px;margin:auto;padding:14px 13px 45px}
+header{text-align:center;padding:30px 5px 25px;position:relative}
+.logo{
+ font-size:clamp(27px,7vw,41px);font-weight:1000;
+ background:linear-gradient(100deg,#a87924,#fff0b5,#d29b32,#fff0b5);
+ background-size:250% auto;
+ -webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 15px #dcae4b75);
+ animation:goldText 5s linear infinite;
+}
+@keyframes goldText{to{background-position:250% center}}
+.crown{font-size:23px;margin-bottom:9px;animation:crownGlow 2s infinite alternate}
+@keyframes crownGlow{to{filter:drop-shadow(0 0 14px #ffd45e);transform:scale(1.13)}}
 .brand{font-size:13px;color:var(--gold2);margin-top:12px;letter-spacing:2px}
 .subtitle{font-size:11px;color:var(--muted);margin-top:10px}
 .status{
  display:inline-flex;gap:8px;align-items:center;
- border:1px solid #d5aa4a55;border-radius:30px;
- padding:9px 15px;margin-top:17px;color:var(--gold2);
- background:#c99a2410;font-size:11px
+ border:1px solid #d5aa4a65;border-radius:30px;
+ padding:9px 16px;margin-top:17px;color:var(--gold2);
+ background:#c99a2415;font-size:11px;
+ box-shadow:0 0 18px #d9a83b15;
 }
-.dot{width:7px;height:7px;border-radius:50%;background:#61e5a5;box-shadow:0 0 10px #61e5a5}
+.dot{width:7px;height:7px;border-radius:50%;background:#61e5a5;box-shadow:0 0 10px #61e5a5;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
 .card{
- background:linear-gradient(145deg,#1d1a13,#100f0d);
- border:1px solid #b18a3d45;border-radius:19px;
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#211b10ed,#100e0bed);
+ border:1px solid #b18a3d55;border-radius:20px;
  padding:17px;margin:13px 0;
- box-shadow:0 12px 35px #0008,inset 0 1px #ffffff09;
+ box-shadow:0 12px 35px #0009,inset 0 1px #ffffff0a;
+ backdrop-filter:blur(10px);
+ animation:cardEnter .65s ease both;
+}
+.card:before{
+ content:"";position:absolute;top:0;left:-120%;width:60%;height:1px;
+ background:linear-gradient(90deg,transparent,#ffe8a0,transparent);
+ animation:cardShine 7s ease-in-out infinite;
+}
+@keyframes cardShine{0%,55%{left:-120%}90%,100%{left:150%}}
+@keyframes cardEnter{
+ from{opacity:0;transform:translateY(17px)}
+ to{opacity:1;transform:translateY(0)}
 }
 .card-title{font-size:14px;font-weight:bold;margin-bottom:16px}
-.card-title span{color:var(--gold);margin-left:7px}
+.card-title span{color:var(--gold);margin-left:7px;text-shadow:0 0 10px #e5b64e}
 .hero{
- text-align:center;padding:25px 15px;
- background:linear-gradient(145deg,#28200f,#11100c);
- border-color:#e4b84e80;
+ text-align:center;padding:28px 15px;
+ background:linear-gradient(145deg,#30230e,#141009);
+ border-color:#e4b84e90;
+ box-shadow:0 0 30px #dcae3218,0 15px 40px #0008;
 }
-.hero-label{font-size:12px;color:#c9b88e}
+.hero-label{font-size:12px;color:#d9c99f}
 .hero-value{
- font-size:clamp(38px,10vw,58px);font-weight:1000;
- color:var(--gold2);text-shadow:0 0 22px #d9a83b80;
- margin:17px 0
+ font-size:clamp(40px,11vw,62px);font-weight:1000;
+ color:var(--gold2);text-shadow:0 0 18px #e7b64e90,0 0 40px #bb852b60;
+ margin:18px 0;animation:valueGlow 3s ease-in-out infinite alternate;
 }
+@keyframes valueGlow{to{text-shadow:0 0 28px #ffe4a0,0 0 55px #c38d2d}}
 .hero-note{font-size:11px;color:var(--muted);line-height:2}
 input,textarea{
- width:100%;min-width:0;background:#090909;
- border:1px solid #80652d88;border-radius:12px;
+ width:100%;min-width:0;background:#090907;
+ border:1px solid #80652d99;border-radius:12px;
  padding:14px;color:#fff;font-size:16px;outline:none;
+ transition:.25s;
 }
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 12px #d6a53c25}
+input:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 16px #d6a53c35}
 #multiplierInput{text-align:center;font-size:20px}
 .row{display:flex;gap:9px}
 button{
  border:1px solid #e8c46b88;border-radius:12px;
  padding:13px 16px;font-weight:bold;cursor:pointer;
  color:#171107;background:linear-gradient(110deg,#b98931,#ffe49a,#bd8d35);
+ background-size:180% auto;transition:.3s;
+ box-shadow:0 4px 15px #d3a33c20;
 }
-button:active{transform:scale(.97)}
+button:hover{background-position:right center;box-shadow:0 0 22px #e2b34d55;transform:translateY(-2px)}
+button:active{transform:scale(.96)}
 .secondary{background:#282116;color:#f5d992;border-color:#947331}
 .danger{background:#381c1c;color:#ff9e9e;border-color:#a34c4c}
 .primary{min-width:105px}
 .message{font-size:12px;min-height:22px;margin-top:10px;color:var(--green);line-height:1.8}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{
- background:#0b0b09;border:1px solid #78602f66;
- border-radius:14px;padding:15px 7px;text-align:center
+ background:linear-gradient(145deg,#17150f,#090908);
+ border:1px solid #78602f77;border-radius:15px;
+ padding:16px 7px;text-align:center;transition:.3s;
 }
+.stat:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 5px 20px #c9993020}
 .stat small{display:block;color:var(--muted);font-size:11px}
-.stat strong{display:block;font-size:20px;margin-top:9px;color:var(--gold2)}
+.stat strong{display:block;font-size:20px;margin-top:10px;color:var(--gold2);text-shadow:0 0 12px #d5a84335}
 .stat:nth-child(3) strong{color:#e6a8a0}
 .stat:nth-child(4) strong{color:var(--green)}
 .ai{
- background:linear-gradient(140deg,#211b10,#0d0c09);
- border:1px solid #d5aa4b77;border-radius:16px;padding:15px
+ background:linear-gradient(140deg,#251d10,#0d0c09);
+ border:1px solid #d5aa4b88;border-radius:17px;padding:15px;
+ box-shadow:inset 0 0 25px #c18a1510;
 }
 .ai-head{display:flex;justify-content:space-between;gap:8px}
 .ai-name{color:var(--gold2);font-weight:bold;font-size:13px}
@@ -92,25 +178,27 @@ button:active{transform:scale(.97)}
 .scan{height:4px;background:#40321a;margin:15px 0;border-radius:10px;overflow:hidden}
 .scan span{
  display:block;width:40%;height:100%;
- background:linear-gradient(90deg,#b08025,#ffe69a);
- animation:scan 3s ease-in-out infinite alternate
+ background:linear-gradient(90deg,#b08025,#ffe69a,#c28d2f);
+ box-shadow:0 0 15px #eac15e;
+ animation:scan 2s ease-in-out infinite alternate;
 }
-@keyframes scan{to{width:95%}}
+@keyframes scan{to{width:98%}}
 .ai-result{font-size:12px;line-height:2.2;color:#ded3b8}
 .ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-.ai-item{background:#090908;padding:11px;border-radius:10px;font-size:11px;color:var(--muted)}
+.ai-item{background:#090908;border:1px solid #66502b55;padding:12px;border-radius:11px;font-size:11px;color:var(--muted)}
 .ai-item b{display:block;font-size:15px;color:var(--gold2);margin-top:7px}
 .reference{
- margin-top:14px;padding:16px;border:1px solid #b78c3e66;
- border-radius:15px;background:#17130b
+ margin-top:14px;padding:16px;border:1px solid #b78c3e77;
+ border-radius:15px;background:linear-gradient(140deg,#21190b,#11100b);
 }
 .reference h3{font-size:13px;color:var(--gold2)}
-.reference-value{font-size:34px;font-weight:bold;color:#ffe4a0;margin:12px 0}
+.reference-value{font-size:36px;font-weight:bold;color:#ffe4a0;margin:13px 0;text-shadow:0 0 20px #d9a83b70}
 .reference p{font-size:11px;line-height:2;color:#b9ac8d}
 .layout{display:grid;grid-template-columns:1fr;gap:0}
-canvas{width:100%;height:210px;background:#090908;border-radius:12px;display:block}
+canvas{width:100%;height:210px;background:#090908;border:1px solid #6c542c55;border-radius:12px;display:block}
 .history{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#0b0b09;border:1px solid #6f572b;padding:9px 11px;border-radius:10px;font-size:12px}
+.chip{background:#0b0b09;border:1px solid #6f572b;padding:9px 11px;border-radius:10px;font-size:12px;animation:chipIn .35s ease both}
+@keyframes chipIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 .chip.high{border-color:#5b9c76;color:#80e7ad}
 .chip.low{border-color:#a34c63;color:#ff9cac}
 .empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
@@ -122,18 +210,25 @@ canvas{width:100%;height:210px;background:#090908;border-radius:12px;display:blo
 .ticket p{font-size:12px;line-height:2;overflow-wrap:anywhere}
 .ticket small{color:var(--muted)}
 .note{text-align:center;color:#93866b;font-size:10px;line-height:2.2;margin-top:22px}
-footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
+footer{text-align:center;color:#d2a84d;font-size:11px;margin-top:24px;letter-spacing:1px}
 @media(min-width:650px){
  .stats{grid-template-columns:repeat(4,1fr)}
  .layout{grid-template-columns:1fr 1fr;gap:12px}
 }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
+
+<div id="goldWorld"></div>
+
 <div class="app">
 <header>
+ <div class="crown">♛</div>
  <div class="logo">AMIR🫰🏻MAHI</div>
- <div class="brand">GOLD EDITION • PRO PLUS</div>
+ <div class="brand">GOLD ULTRA • PRO PLUS</div>
  <div class="subtitle">PREMIUM MULTIPLIER ANALYTICS SYSTEM</div>
  <div class="status"><span class="dot"></span> سیستم آماده تحلیل آماری</div>
 </header>
@@ -149,7 +244,7 @@ footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
  <form id="entryForm">
   <div class="row">
    <input id="multiplierInput" inputmode="decimal" placeholder="مثلاً 2.45" autocomplete="off">
-   <button class="primary">ثبت</button>
+   <button class="primary" type="submit">ثبت ضریب</button>
   </div>
  </form>
  <div class="message" id="message"></div>
@@ -184,7 +279,7 @@ footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
   </div>
  </div>
  <div class="reference">
-  <h3>◆ مرجع آماری متعادل</h3>
+  <h3>♛ مرجع آماری متعادل</h3>
   <div class="reference-value" id="referenceValue">—</div>
   <p id="referenceRange">داده‌ای ثبت نشده است.</p>
   <p>این مقدار خلاصه‌ای از داده‌های قبلی است و پیش‌بینی قطعی دور بعد نیست.</p>
@@ -193,7 +288,7 @@ footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
 
 <div class="layout">
  <section class="card">
-  <div class="card-title"><span>◆</span> نمودار روند</div>
+  <div class="card-title"><span>◆</span> نمودار روند ضرایب</div>
   <canvas id="chart" width="700" height="300"></canvas>
  </section>
  <section class="card">
@@ -203,12 +298,12 @@ footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
 </div>
 
 <section class="card">
- <div class="card-title"><span>◆</span> تاریخچه ثبت‌ها</div>
+ <div class="card-title"><span>◆</span> تاریخچه ثبت ضرایب</div>
  <div class="history" id="history"><div class="empty">هنوز داده‌ای ثبت نشده است.</div></div>
  <div class="actions">
-  <button class="secondary" id="exportBtn">خروجی پشتیبان</button>
-  <button class="secondary" id="importBtn">ورود پشتیبان</button>
-  <button class="danger" id="clearBtn">پاک کردن</button>
+  <button class="secondary" id="exportBtn" type="button">خروجی پشتیبان</button>
+  <button class="secondary" id="importBtn" type="button">ورود پشتیبان</button>
+  <button class="danger" id="clearBtn" type="button">پاک کردن</button>
  </div>
  <input id="fileInput" type="file" accept=".json,application/json" hidden>
 </section>
@@ -226,39 +321,98 @@ footer{text-align:center;color:#a78a4c;font-size:10px;margin-top:22px}
 
 <div class="note">
  این سامانه تحلیل توصیفی و آماری داده‌های ثبت‌شده را انجام می‌دهد.
- در بازی‌های تصادفی، نتایج دورها ممکن است مستقل باشند.
+ بازی‌های تصادفی ممکن است در هر دور نتیجه‌ای مستقل داشته باشند.
  هیچ الگوریتمی قادر به تضمین نتیجه دور بعد یا سود نیست.
 </div>
-<footer>AMIR🫰🏻MAHI • GOLD EDITION 👑</footer>
+<footer>AMIR🫰🏻MAHI • GOLD ULTRA PRO PLUS ♛</footer>
 </div>
 
 <script>
 "use strict";
+
 const KEY="amirrsayi_crash_v1";
 const TKEY="amirrsayi_tickets_v1";
 const $=id=>document.getElementById(id);
 
+/* BACKGROUND MOTION ENGINE */
+function createGoldWorld(){
+ const layer=$("goldWorld");
+ const values=[
+ "1.25x","2.40x","1.08x","5.60x","3.20x",
+ "12.5x","1.70x","8.90x","2.10x","24.6x",
+ "1.03x","3.75x","6.40x","15.2x","2.85x",
+ "1.50x","9.60x","4.20x","32.1x","1.90x"
+ ];
+ for(let i=0;i<32;i++){
+  const el=document.createElement("div");
+  el.className="float-number";
+  if(i%4===0)el.classList.add("down");
+  el.textContent=values[i%values.length];
+  el.style.left=(Math.random()*96)+"%";
+  el.style.fontSize=(13+Math.random()*19)+"px";
+  el.style.animationDuration=(7+Math.random()*12)+"s";
+  el.style.animationDelay=(-Math.random()*18)+"s";
+  el.style.opacity=.3;
+  layer.appendChild(el);
+ }
+ for(let i=0;i<55;i++){
+  const s=document.createElement("div");
+  s.className="spark";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=(20+Math.random()*80)+"%";
+  s.style.animationDuration=(3+Math.random()*7)+"s";
+  s.style.animationDelay=(-Math.random()*8)+"s";
+  layer.appendChild(s);
+ }
+ for(let i=0;i<7;i++){
+  const b=document.createElement("div");
+  b.className="light-beam";
+  b.style.left=(Math.random()*100)+"%";
+  b.style.top=(Math.random()*100)+"%";
+  b.style.animationDelay=(-Math.random()*8)+"s";
+  layer.appendChild(b);
+ }
+}
+createGoldWorld();
+
+/* STORAGE */
 function digits(v){
  const fa="۰۱۲۳۴۵۶۷۸۹",ar="٠١٢٣٤٥٦٧٨٩";
  return String(v).replace(/[۰-۹]/g,d=>fa.indexOf(d))
- .replace(/[٠-٩]/g,d=>ar.indexOf(d)).replace(/٫/g,".").replace(/,/g,".");
+ .replace(/[٠-٩]/g,d=>ar.indexOf(d))
+ .replace(/٫/g,".").replace(/,/g,".");
 }
 function read(key){
- try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}
- catch(e){return []}
+ try{
+  const x=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(x)?x:[];
+ }catch(e){return []}
 }
-let data=read(KEY).map(x=>Number(digits(typeof x==="object"?(x.value??x.multiplier):x))).filter(x=>Number.isFinite(x)&&x>=1&&x<=1000000);
+let data=read(KEY)
+ .map(x=>Number(digits(typeof x==="object"?(x.value??x.multiplier):x)))
+ .filter(x=>Number.isFinite(x)&&x>=1&&x<=1000000);
+
 let tickets=read(TKEY).filter(x=>x&&typeof x==="object");
 
 function save(key,value,id){
- try{localStorage.setItem(key,JSON.stringify(value));return true}
- catch(e){notice(id,"ذخیره اطلاعات ناموفق بود. حافظه مرورگر را بررسی کن.","#ff7189");return false}
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(e){
+  notice(id,"ذخیره اطلاعات ناموفق بود. حافظه مرورگر را بررسی کن.","#ff7189");
+  return false;
+ }
 }
 function notice(id,msg,color){
- $(id).textContent=msg;$(id).style.color=color||"var(--green)";
+ $(id).textContent=msg;
+ $(id).style.color=color||"var(--green)";
 }
+
+/* STATISTICS */
 function fmt(n){
- return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"x";
+ return Number(n).toLocaleString("en-US",{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ })+"x";
 }
 function mean(a){return a.reduce((s,n)=>s+n,0)/a.length}
 function median(a){
@@ -266,7 +420,8 @@ function median(a){
  return s.length%2?s[m]:(s[m-1]+s[m])/2;
 }
 function deviation(a){
- let m=mean(a);return Math.sqrt(mean(a.map(n=>(n-m)**2)));
+ let m=mean(a);
+ return Math.sqrt(mean(a.map(n=>(n-m)**2)));
 }
 function quantile(a,q){
  let s=[...a].sort((x,y)=>x-y),p=(s.length-1)*q;
@@ -280,39 +435,65 @@ function robust(a){
  return mean(s.slice(cut,s.length-cut));
 }
 function calculate(){
- let avg=mean(data),med=median(data),rob=robust(data);
- let recent=mean(data.slice(-20)),sd=deviation(data);
- return {avg,med,rob,recent,sd,q1:quantile(data,.25),q3:quantile(data,.75),
- ref:.4*rob+.3*med+.2*avg+.1*recent};
+ let avg=mean(data);
+ let med=median(data);
+ let rob=robust(data);
+ let recent=mean(data.slice(-20));
+ let sd=deviation(data);
+ return {
+  avg,med,rob,recent,sd,
+  q1:quantile(data,.25),
+  q3:quantile(data,.75),
+  ref:.4*rob+.3*med+.2*avg+.1*recent
+ };
 }
+
+/* ADD DATA */
 $("entryForm").addEventListener("submit",e=>{
  e.preventDefault();
  let v=digits($("multiplierInput").value).trim();
  if(!/^\d+(\.\d{1,4})?$/.test(v)){
-  notice("message","عدد معتبر وارد کن؛ مثال 2.45","#ff7189");return;
+  notice("message","عدد معتبر وارد کن؛ مثال 2.45","#ff7189");
+  return;
  }
  let n=Number(v);
  if(!Number.isFinite(n)||n<1||n>1000000){
-  notice("message","ضریب باید حداقل 1 باشد.","#ff7189");return;
+  notice("message","ضریب باید حداقل 1 باشد.","#ff7189");
+  return;
  }
  data.push(n);
- if(!save(KEY,data,"message")){data.pop();return}
+ if(!save(KEY,data,"message")){
+  data.pop();return;
+ }
  $("multiplierInput").value="";
- notice("message","✓ ضریب "+fmt(n)+" ثبت شد.");
+ notice("message","✓ ضریب "+fmt(n)+" با موفقیت ثبت شد.");
  render();
 });
+
+/* RENDER */
 function render(){
  let count=data.length;
  $("total").textContent=count.toLocaleString("fa-IR");
+
  if(!count){
-  ["average","maximum","minimum","median","deviation","recentAvg","robust","lastValue","volatility","referenceValue","heroAverage"].forEach(id=>$(id).textContent="—");
+  [
+   "average","maximum","minimum","median","deviation",
+   "recentAvg","robust","lastValue","volatility",
+   "referenceValue","heroAverage"
+  ].forEach(id=>$(id).textContent="—");
+
   $("heroNote").textContent="برای شروع اولین ضریب را ثبت کن.";
   $("aiResult").textContent="داده‌ای برای تحلیل وجود ندارد.";
+  $("engineStatus").textContent="● آماده دریافت داده";
   $("referenceRange").textContent="منتظر ثبت داده‌ها.";
   $("history").innerHTML='<div class="empty">هنوز داده‌ای ثبت نشده است.</div>';
-  drawChart($("chart"),[]);drawDistribution();return;
+  drawChart($("chart"),[]);
+  drawDistribution();
+  return;
  }
+
  let c=calculate(),last=data.at(-1);
+
  $("average").textContent=fmt(c.avg);
  $("maximum").textContent=fmt(Math.max(...data));
  $("minimum").textContent=fmt(Math.min(...data));
@@ -322,107 +503,219 @@ function render(){
  $("robust").textContent=fmt(c.rob);
  $("lastValue").textContent=fmt(last);
  $("volatility").textContent=(c.sd/c.avg*100).toFixed(1)+"٪";
+
  $("referenceValue").textContent=fmt(c.ref);
  $("heroAverage").textContent=fmt(c.ref);
  $("heroNote").textContent="مرجع آماری ترکیبی بر اساس "+count+" ثبت تاریخی.";
- $("referenceRange").textContent="میانه: "+fmt(c.med)+" | بازه چارکی: "+fmt(c.q1)+" تا "+fmt(c.q3);
+
+ $("referenceRange").textContent=
+  "میانه: "+fmt(c.med)+" | بازه چارکی: "+fmt(c.q1)+" تا "+fmt(c.q3);
+
  $("engineStatus").textContent="● بررسی "+count+" داده تکمیل شد";
- $("aiResult").textContent="تحلیل "+count+" ثبت انجام شد. میانگین کل "+fmt(c.avg)+"، میانه "+fmt(c.med)+" و میانگین مقاوم "+fmt(c.rob)+" است. نوسان نسبی تاریخی "+(c.sd/c.avg*100).toFixed(1)+" درصد است. این شاخص‌ها فقط وضعیت گذشته را توصیف می‌کنند و نتیجه بعدی را پیش‌بینی نمی‌کنند.";
- let h=$("history");h.innerHTML="";
+
+ $("aiResult").textContent=
+  "تحلیل "+count+" ثبت انجام شد. میانگین کل "+fmt(c.avg)+
+  "، میانه "+fmt(c.med)+" و میانگین مقاوم "+fmt(c.rob)+
+  " است. نوسان نسبی تاریخی "+(c.sd/c.avg*100).toFixed(1)+
+  " درصد است. این شاخص‌ها فقط وضعیت گذشته را توصیف می‌کنند و نتیجه بعدی را پیش‌بینی نمی‌کنند.";
+
+ let h=$("history");
+ h.innerHTML="";
  data.slice().reverse().forEach((n,i)=>{
   let el=document.createElement("div");
   el.className="chip "+(n>=2?"high":"low");
   el.textContent=fmt(n)+" • "+(count-i).toLocaleString("fa-IR");
   h.appendChild(el);
  });
- drawChart($("chart"),data);drawDistribution();
+
+ drawChart($("chart"),data);
+ drawDistribution();
 }
+
+/* TREND CHART */
 function drawChart(canvas,a){
- let ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
- ctx.clearRect(0,0,w,h);ctx.strokeStyle="#45381f";
- for(let i=1;i<=4;i++){ctx.beginPath();ctx.moveTo(30,i*h/5);ctx.lineTo(w-10,i*h/5);ctx.stroke()}
+ let ctx=canvas.getContext("2d");
+ let w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle="#45381f";
+ for(let i=1;i<=4;i++){
+  ctx.beginPath();
+  ctx.moveTo(30,i*h/5);
+  ctx.lineTo(w-10,i*h/5);
+  ctx.stroke();
+ }
  if(!a.length){
-  ctx.fillStyle="#b6a47d";ctx.font="18px Tahoma";ctx.textAlign="center";ctx.fillText("منتظر ثبت ضریب",w/2,h/2);return;
+  ctx.fillStyle="#b6a47d";
+  ctx.font="18px Tahoma";
+  ctx.textAlign="center";
+  ctx.fillText("منتظر ثبت ضریب",w/2,h/2);
+  return;
  }
  a=a.slice(-35);
- let max=Math.max(3,...a),step=(w-60)/Math.max(1,a.length-1);
+ let max=Math.max(3,...a);
+ let step=(w-60)/Math.max(1,a.length-1);
  let y=n=>h-25-((n-1)/(max-1))*(h-55);
- ctx.strokeStyle="#e5b64e";ctx.lineWidth=4;ctx.shadowColor="#e5b64e";ctx.shadowBlur=12;ctx.beginPath();
- a.forEach((n,i)=>{let x=30+i*step;i?ctx.lineTo(x,y(n)):ctx.moveTo(x,y(n))});
- ctx.stroke();ctx.shadowBlur=0;
- a.forEach((n,i)=>{ctx.beginPath();ctx.arc(30+i*step,y(n),4,0,Math.PI*2);ctx.fillStyle="#ffe5a0";ctx.fill()});
+ ctx.strokeStyle="#e5b64e";
+ ctx.lineWidth=4;
+ ctx.shadowColor="#e5b64e";
+ ctx.shadowBlur=14;
+ ctx.beginPath();
+ a.forEach((n,i)=>{
+  let x=30+i*step;
+  i?ctx.lineTo(x,y(n)):ctx.moveTo(x,y(n));
+ });
+ ctx.stroke();
+ ctx.shadowBlur=0;
+ a.forEach((n,i)=>{
+  ctx.beginPath();
+  ctx.arc(30+i*step,y(n),4,0,Math.PI*2);
+  ctx.fillStyle="#ffe5a0";
+  ctx.fill();
+ });
 }
+
+/* DISTRIBUTION */
 function drawDistribution(){
- let canvas=$("distribution"),ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+ let canvas=$("distribution");
+ let ctx=canvas.getContext("2d");
+ let w=canvas.width,h=canvas.height;
  ctx.clearRect(0,0,w,h);
- let bins=[["1-2",1,2],["2-5",2,5],["5-10",5,10],["10-20",10,20],["20+",20,Infinity]];
+ let bins=[
+  ["1-2",1,2],["2-5",2,5],["5-10",5,10],
+  ["10-20",10,20],["20+",20,Infinity]
+ ];
  let counts=bins.map(b=>data.filter(n=>n>=b[1]&&n<b[2]).length);
  let max=Math.max(1,...counts),slot=w/5;
  bins.forEach((b,i)=>{
-  let bh=counts[i]/max*(h-75),x=i*slot+slot*.2,bw=slot*.6;
-  ctx.fillStyle="#c79a40";ctx.fillRect(x,h-42-bh,bw,bh);
-  ctx.fillStyle="#fff0bd";ctx.font="17px Tahoma";ctx.textAlign="center";
+  let bh=counts[i]/max*(h-75);
+  let x=i*slot+slot*.2,bw=slot*.6;
+  ctx.fillStyle="#c79a40";
+  ctx.shadowColor="#d6a53c";
+  ctx.shadowBlur=12;
+  ctx.fillRect(x,h-42-bh,bw,bh);
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#fff0bd";
+  ctx.font="17px Tahoma";
+  ctx.textAlign="center";
   ctx.fillText(String(counts[i]),x+bw/2,h-50-bh);
-  ctx.fillStyle="#b9a77d";ctx.font="14px Tahoma";
+  ctx.fillStyle="#b9a77d";
+  ctx.font="14px Tahoma";
   ctx.fillText(b[0],x+bw/2,h-15);
  });
 }
+
+/* TICKETS */
 function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 function renderTickets(){
- let box=$("ticketList");box.innerHTML="";
- if(!tickets.length){box.innerHTML='<div class="empty">هنوز تیکتی ثبت نشده است.</div>';return}
+ let box=$("ticketList");
+ box.innerHTML="";
+ if(!tickets.length){
+  box.innerHTML='<div class="empty">هنوز تیکتی ثبت نشده است.</div>';
+  return;
+ }
  tickets.forEach(t=>{
-  let el=document.createElement("div");el.className="ticket";
-  el.innerHTML="<strong>"+escapeHTML(t.id)+"</strong><p>"+escapeHTML(t.title)+"</p><p>"+escapeHTML(t.message)+"</p><small>"+escapeHTML(t.date)+"</small>";
+  let el=document.createElement("div");
+  el.className="ticket";
+  el.innerHTML=
+   "<strong>"+escapeHTML(t.id)+"</strong>"+
+   "<p>"+escapeHTML(t.title)+"</p>"+
+   "<p>"+escapeHTML(t.message)+"</p>"+
+   "<small>"+escapeHTML(t.date)+"</small>";
   box.appendChild(el);
  });
 }
 $("ticketForm").addEventListener("submit",e=>{
  e.preventDefault();
- let title=$("ticketTitle").value.trim(),message=$("ticketMessage").value.trim();
- if(!title||!message){notice("ticketNotice","عنوان و متن را کامل کن.","#ff7189");return}
- let t={id:"AMR-"+Date.now().toString().slice(-8),title,message,date:new Date().toLocaleString("fa-IR")};
+ let title=$("ticketTitle").value.trim();
+ let message=$("ticketMessage").value.trim();
+ if(!title||!message){
+  notice("ticketNotice","عنوان و متن را کامل کن.","#ff7189");
+  return;
+ }
+ let t={
+  id:"AMR-"+Date.now().toString().slice(-8),
+  title,message,date:new Date().toLocaleString("fa-IR")
+ };
  tickets.unshift(t);
- if(!save(TKEY,tickets,"ticketNotice")){tickets.shift();return}
- $("ticketTitle").value="";$("ticketMessage").value="";
+ if(!save(TKEY,tickets,"ticketNotice")){
+  tickets.shift();return;
+ }
+ $("ticketTitle").value="";
+ $("ticketMessage").value="";
  notice("ticketNotice","تیکت در همین دستگاه ذخیره شد؛ کد: "+t.id);
  renderTickets();
 });
+
+/* CLEAR */
 $("clearBtn").onclick=()=>{
  if(!confirm("تمام ضرایب پاک شوند؟"))return;
- let old=data;data=[];
- if(!save(KEY,data,"message")){data=old;return}
- notice("message","اطلاعات پاک شد.");render();
+ let old=data;
+ data=[];
+ if(!save(KEY,data,"message")){
+  data=old;return;
+ }
+ notice("message","اطلاعات ضرایب پاک شد.");
+ render();
 };
+
+/* BACKUP EXPORT */
 $("exportBtn").onclick=()=>{
- let blob=new Blob([JSON.stringify({app:"AMIR MAHI GOLD",version:3,data,tickets},null,2)],{type:"application/json"});
- let url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="amir-mahi-gold-backup.json";a.click();
+ let blob=new Blob([
+  JSON.stringify({
+   app:"AMIR MAHI GOLD ULTRA",
+   version:4,data,tickets
+  },null,2)
+ ],{type:"application/json"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;
+ a.download="amir-mahi-gold-backup.json";
+ a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  notice("message","فایل پشتیبان آماده شد.");
 };
+
+/* BACKUP IMPORT */
 $("importBtn").onclick=()=>$("fileInput").click();
 $("fileInput").onchange=async e=>{
- let file=e.target.files[0];if(!file)return;
+ let file=e.target.files[0];
+ if(!file)return;
  try{
   let obj=JSON.parse(await file.text());
   let incoming=Array.isArray(obj)?obj:obj.data;
   if(!Array.isArray(incoming))throw Error("bad");
-  let cleaned=incoming.map(x=>Number(digits(typeof x==="object"?(x.value??x.multiplier):x))).filter(n=>Number.isFinite(n)&&n>=1&&n<=1000000);
+
+  let cleaned=incoming.map(x=>
+   Number(digits(typeof x==="object"?(x.value??x.multiplier):x))
+  ).filter(n=>Number.isFinite(n)&&n>=1&&n<=1000000);
+
   if(!confirm(cleaned.length+" ضریب وارد شود؟"))return;
+
   let old=[...data],oldT=[...tickets];
   data=cleaned;
   if(Array.isArray(obj.tickets))tickets=obj.tickets;
+
   if(!save(KEY,data,"message")||!save(TKEY,tickets,"message")){
-   data=old;tickets=oldT;save(KEY,data,"message");save(TKEY,tickets,"message");return;
+   data=old;tickets=oldT;
+   save(KEY,data,"message");
+   save(TKEY,tickets,"message");
+   return;
   }
-  render();renderTickets();notice("message","پشتیبان با موفقیت وارد شد.");
- }catch(err){notice("message","فایل پشتیبان معتبر نیست.","#ff7189")}
+  render();
+  renderTickets();
+  notice("message","پشتیبان با موفقیت وارد شد.");
+ }catch(err){
+  notice("message","فایل پشتیبان معتبر نیست.","#ff7189");
+ }
  e.target.value="";
 };
-render();renderTickets();
+
+render();
+renderTickets();
 </script>
 </body>
 </html>
