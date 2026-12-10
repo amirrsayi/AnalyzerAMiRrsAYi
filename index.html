@@ -4,372 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>SHAHBET AI PRO</title>
+<meta name="theme-color" content="#080b14">
+<title>AMiRrsAYi AI PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Tahoma,Arial,sans-serif;padding:16px}
-.container{max-width:720px;margin:auto}
-header{text-align:center;padding:20px 10px}
-h1{color:#43e6b0;margin:5px;font-size:27px}
-.sub{color:#9eafc5;font-size:13px}
-.card{background:#151f30;border:1px solid #29384d;border-radius:16px;padding:16px;margin:13px 0}
-h2{font-size:17px;margin:0 0 14px;color:#43e6b0}
-input,button{font:inherit;border-radius:10px;padding:13px;border:0}
-input{width:100%;background:#0b1220;color:white;border:1px solid #3a4b63;margin:8px 0}
-button{background:#43e6b0;color:#092018;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-.add{width:100%;margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#0d1726;border-radius:12px;padding:13px;text-align:center}
-.stat small{display:block;color:#9eafc5;margin-bottom:8px}
-.stat strong{font-size:21px;color:#fff;direction:ltr;display:block}
-.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.bar{background:#0d1726;padding:12px 5px;text-align:center;border-radius:10px}
-.bar strong{display:block;color:#43e6b0;font-size:20px;margin-top:7px}
-canvas{width:100%;height:180px;background:#0d1726;border-radius:12px}
-.history{max-height:250px;overflow:auto}
-.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #29384d}
-.item b{color:#43e6b0;direction:ltr}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1;min-width:120px}
-.secondary{background:#31445e;color:white}
-.danger{background:#a83c4b;color:white}
-.note{font-size:12px;line-height:2;color:#aab8ca}
-footer{text-align:center;color:#718096;font-size:11px;padding:18px}
+body{
+ margin:0;color:#f5f7ff;font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#25204a 0%,#101426 42%,#060911 100%);
+ min-height:100vh;padding:18px 13px
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+ background-image:linear-gradient(#8d79ff 1px,transparent 1px),linear-gradient(90deg,#8d79ff 1px,transparent 1px);
+ background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 75%)
+}
+main{max-width:760px;margin:auto;position:relative}
+.hero{text-align:center;padding:32px 12px 25px}
+.logo{
+ display:inline-block;padding:7px 17px;border:1px solid #8e6cff;
+ border-radius:30px;color:#b9a5ff;font-size:11px;letter-spacing:3px;
+ box-shadow:0 0 22px #7955ff40
+}
+h1{
+ font-size:clamp(27px,7vw,43px);margin:18px 0 8px;
+ color:#fff;text-shadow:0 0 12px #a17bff,0 0 35px #7652ff;
+ letter-spacing:1px
+}
+h1 span{color:#b69aff}
+.subtitle{color:#a7acc3;font-size:12px;line-height:2}
+.status{color:#6fffd1;font-size:11px;margin-top:13px}
+.card{
+ background:linear-gradient(145deg,#171d32ed,#0d1222f2);
+ border:1px solid #45416d;border-radius:19px;
+ padding:18px;margin:14px 0;
+ box-shadow:0 12px 35px #0005, inset 0 1px #ffffff0b
+}
+.heading{display:flex;align-items:center;gap:9px;margin:0 0 15px;font-size:16px;color:#c5adff}
+.inputrow{display:flex;gap:9px}
+input{
+ min-width:0;flex:1;background:#080d19;color:white;border:1px solid #51477c;
+ padding:15px;border-radius:12px;font-size:17px;outline:none
+}
+input:focus{border-color:#ad8aff;box-shadow:0 0 14px #9b75ff55}
+button{
+ border:0;border-radius:12px;padding:13px 15px;font-family:inherit;
+ font-weight:bold;cursor:pointer;transition:.2s
+}
+button:active{transform:scale(.97)}
+.primary{
+ background:linear-gradient(110deg,#8a5cff,#c16bff);
+ color:white;box-shadow:0 5px 20px #935cff50
+}
+.add{min-width:105px}
+.note{font-size:11px;color:#929bb6;line-height:2;margin:12px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{
+ background:#090e1b;border:1px solid #292d49;border-radius:13px;
+ padding:14px 8px;text-align:center;min-width:0
+}
+.stat small{display:block;color:#9da4bd;font-size:11px;margin-bottom:10px}
+.stat strong{font-size:21px;color:#79f4d0;direction:ltr;display:block;overflow-wrap:anywhere}
+.stat.purple strong{color:#c1a0ff}
+.stat.gold strong{color:#ffd47d}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mini{background:#090e1b;border:1px solid #292d49;border-radius:12px;padding:13px 5px;text-align:center;font-size:11px;color:#aab1c8}
+.mini b{display:block;font-size:20px;margin-top:9px;color:#7cf5d2}
+canvas{display:block;width:100%;height:190px;background:#090e1b;border-radius:12px}
+.analysis{
+ background:#0a1020;border-right:3px solid #a987ff;border-radius:10px;
+ padding:13px;color:#c4c9dc;font-size:12px;line-height:2.2
+}
+.history{max-height:300px;overflow:auto}
+.entry{display:flex;justify-content:space-between;align-items:center;padding:12px 5px;border-bottom:1px solid #252b40;font-size:12px}
+.entry b{color:#73f5ce;direction:ltr;font-size:15px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.secondary{background:#252d47;color:#e5e8ff}
+.danger{background:#642d48;color:#ffe4ec}
+.empty{text-align:center;color:#8e97b2;font-size:12px;padding:18px}
+footer{text-align:center;color:#717a98;font-size:10px;padding:20px 5px;line-height:2}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-<h1>⚡ SHAHBET AI PRO</h1>
-<div class="sub">تحلیل‌گر آماری ضرایب | نسخه پیشرفته</div>
+<main>
+<header class="hero">
+ <div class="logo">PREMIUM STATISTICS ENGINE</div>
+ <h1>AMiR<span>rsAYi</span> AI PRO</h1>
+ <div class="subtitle">نسخه ویژه تحلیل آماری و بررسی ضرایب</div>
+ <div class="status">● SYSTEM ONLINE | LOCAL DATA</div>
 </header>
 
-<div class="card">
-<h2>➕ ثبت ضریب جدید</h2>
-<input id="multiplier" type="number" min="1" step="0.01" placeholder="مثلاً 2.45" inputmode="decimal">
-<button class="add" onclick="addValue()">ثبت ضریب</button>
-<p class="note">ضریب را دقیقاً همان‌طور که در بازی نمایش داده شده وارد کن.</p>
-</div>
+<section class="card">
+ <h2 class="heading">⚡ ثبت ضریب جدید</h2>
+ <div class="inputrow">
+  <input id="multiplier" type="number" min="0.01" step="0.01" placeholder="مثلاً 2.45" inputmode="decimal">
+  <button id="addBtn" class="primary add">ثبت ضریب</button>
+ </div>
+ <p class="note">ضریب را وارد کن و ثبت را بزن. اطلاعات روی همین مرورگر ذخیره می‌شود.</p>
+ <div id="message" class="note" aria-live="polite"></div>
+</section>
 
-<div class="card">
-<h2>📊 آمار کلی</h2>
-<div class="stats">
-<div class="stat"><small>تعداد ثبت‌شده</small><strong id="count">۰</strong></div>
-<div class="stat"><small>میانگین ضرایب</small><strong id="avg">۰</strong></div>
-<div class="stat"><small>میانه ضرایب</small><strong id="median">۰</strong></div>
-<div class="stat"><small>بیشترین ضریب</small><strong id="max">۰</strong></div>
-<div class="stat"><small>کمترین ضریب</small><strong id="min">۰</strong></div>
-<div class="stat"><small>آخرین ضریب</small><strong id="last">۰</strong></div>
-</div>
-</div>
+<section class="card">
+ <h2 class="heading">◈ داشبورد اطلاعات</h2>
+ <div class="grid">
+  <div class="stat"><small>تعداد کل ثبت‌ها</small><strong id="count">۰</strong></div>
+  <div class="stat purple"><small>میانگین کل</small><strong id="avg">۰</strong></div>
+  <div class="stat gold"><small>میانه</small><strong id="median">۰</strong></div>
+  <div class="stat"><small>بالاترین ضریب</small><strong id="max">۰</strong></div>
+  <div class="stat purple"><small>پایین‌ترین ضریب</small><strong id="min">۰</strong></div>
+  <div class="stat gold"><small>آخرین ضریب</small><strong id="last">۰</strong></div>
+ </div>
+</section>
 
-<div class="card">
-<h2>📈 فراوانی ضرایب ثبت‌شده</h2>
-<div class="bars">
-<div class="bar">کمتر از ۲<strong id="low">۰</strong></div>
-<div class="bar">۲ تا ۵<strong id="mid">۰</strong></div>
-<div class="bar">۵ و بیشتر<strong id="high">۰</strong></div>
-</div>
-</div>
+<section class="card">
+ <h2 class="heading">◉ توزیع ضرایب</h2>
+ <div class="three">
+  <div class="mini">کمتر از ۲<b id="low">۰</b></div>
+  <div class="mini">۲ تا کمتر از ۵<b id="mid">۰</b></div>
+  <div class="mini">۵ و بالاتر<b id="high">۰</b></div>
+ </div>
+</section>
 
-<div class="card">
-<h2>📉 نمودار ۱۲ نتیجه اخیر</h2>
-<canvas id="chart" width="650" height="210"></canvas>
-</div>
+<section class="card">
+ <h2 class="heading">⌁ نمودار ۱۵ نتیجه اخیر</h2>
+ <canvas id="chart" width="700" height="210"></canvas>
+ <p class="note">نمودار بر اساس آخرین ضرایب ثبت‌شده رسم می‌شود.</p>
+</section>
 
-<div class="card">
-<h2>🧠 بررسی آماری آخرین نتایج</h2>
-<p id="analysis" class="note">هنوز داده‌ای ثبت نشده است.</p>
-<p class="note">این بخش فقط داده‌های واردشده را توصیف می‌کند و احتمال یا ضریب دور بعد را پیش‌بینی نمی‌کند.</p>
-</div>
+<section class="card">
+ <h2 class="heading">✧ گزارش تحلیل آماری</h2>
+ <div id="analysis" class="analysis">هنوز داده‌ای ثبت نشده است. ابتدا چند ضریب وارد کن.</div>
+ <p class="note">این گزارش فقط سابقه را تحلیل می‌کند؛ نتیجه دور بعد را نمی‌تواند پیش‌بینی یا تضمین کند.</p>
+</section>
 
-<div class="card">
-<h2>🗂 تاریخچه ضرایب</h2>
-<div id="history" class="history">هنوز ضریبی ثبت نشده است.</div>
-</div>
+<section class="card">
+ <h2 class="heading">▤ تاریخچه ثبت‌ها</h2>
+ <div id="history" class="history"><div class="empty">هنوز اطلاعاتی ثبت نشده است.</div></div>
+</section>
 
-<div class="card">
-<h2>⚙️ مدیریت اطلاعات</h2>
-<div class="actions">
-<button class="secondary" onclick="exportData()">دانلود اطلاعات</button>
-<button class="secondary" onclick="undoLast()">حذف آخرین ثبت</button>
-<button class="danger" onclick="clearData()">پاک کردن همه</button>
-</div>
-<p class="note">اطلاعات در حافظه همین مرورگر ذخیره می‌شود. پاک کردن داده‌های سایت یا مرورگر ممکن است آن‌ها را حذف کند.</p>
-</div>
+<section class="card">
+ <h2 class="heading">⚙ مدیریت اطلاعات</h2>
+ <div class="actions">
+  <button id="exportBtn" class="secondary">دانلود گزارش</button>
+  <button id="undoBtn" class="secondary">حذف آخرین ثبت</button>
+  <button id="clearBtn" class="danger" style="grid-column:1/-1">پاک کردن تمام اطلاعات</button>
+ </div>
+ <p class="note">پیشنهاد: هر چند وقت یک بار از اطلاعاتت خروجی بگیر تا نسخه پشتیبان داشته باشی.</p>
+</section>
 
-<footer>SHAHBET AI PRO • تحلیل آماری، نه پیش‌بینی قطعی</footer>
-</div>
+<footer>
+AMiRrsAYi AI PRO<br>
+DESIGNED FOR STATISTICAL ANALYSIS
+</footer>
+</main>
 
 <script>
+(function(){
+"use strict";
+
 const KEY = "shahbet_data";
 let values = [];
 
-function loadData(){
-  try{
-    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
-    if(Array.isArray(raw)){
-      values = raw.map(x => Number(typeof x === "object" ? (x.value ?? x.multiplier) : x))
-                  .filter(x => Number.isFinite(x) && x > 0);
-    }else if(raw && Array.isArray(raw.values)){
-      values = raw.values.map(Number).filter(x => Number.isFinite(x) && x > 0);
-    }
-  }catch(e){ values=[]; }
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2});
+const showMessage = text => { $("message").textContent = text; };
+
+function load(){
+ try{
+  const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+  let list = Array.isArray(raw) ? raw :
+    (raw && Array.isArray(raw.values) ? raw.values : []);
+  values = list.map(item => {
+    if(typeof item === "number" || typeof item === "string") return Number(item);
+    if(item && typeof item === "object")
+      return Number(item.value ?? item.multiplier ?? item.coefficient);
+    return NaN;
+  }).filter(v => Number.isFinite(v) && v > 0);
+ }catch(e){
+  values = [];
+ }
 }
 
-function saveData(){
-  localStorage.setItem(KEY, JSON.stringify(values));
-}
-
-function fa(n){
-  return Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2});
-}
-
-function addValue(){
-  const input=document.getElementById("multiplier");
-  const v=Number(input.value);
-  if(!Number.isFinite(v) || v<=0){
-    alert("لطفاً یک ضریب معتبر وارد کن.");
-meta name="theme-color" content="#101827">
-<title>SHAHBET AI PRO</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Tahoma,Arial,sans-serif;padding:16px}
-.container{max-width:720px;margin:auto}
-header{text-align:center;padding:20px 10px}
-h1{color:#43e6b0;margin:5px;font-size:27px}
-.sub{color:#9eafc5;font-size:13px}
-.card{background:#151f30;border:1px solid #29384d;border-radius:16px;padding:16px;margin:13px 0}
-h2{font-size:17px;margin:0 0 14px;color:#43e6b0}
-input,button{font:inherit;border-radius:10px;padding:13px;border:0}
-input{width:100%;background:#0b1220;color:white;border:1px solid #3a4b63;margin:8px 0}
-button{background:#43e6b0;color:#092018;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-.add{width:100%;margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#0d1726;border-radius:12px;padding:13px;text-align:center}
-.stat small{display:block;color:#9eafc5;margin-bottom:8px}
-.stat strong{font-size:21px;color:#fff;direction:ltr;display:block}
-.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.bar{background:#0d1726;padding:12px 5px;text-align:center;border-radius:10px}
-.bar strong{display:block;color:#43e6b0;font-size:20px;margin-top:7px}
-canvas{width:100%;height:180px;background:#0d1726;border-radius:12px}
-.history{max-height:250px;overflow:auto}
-.item{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #29384d}
-.item b{color:#43e6b0;direction:ltr}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1;min-width:120px}
-.secondary{background:#31445e;color:white}
-.danger{background:#a83c4b;color:white}
-.note{font-size:12px;line-height:2;color:#aab8ca}
-footer{text-align:center;color:#718096;font-size:11px;padding:18px}
-</style>
-</head>
-<body>
-<div class="container">
-<header>
-<h1>⚡ SHAHBET AI PRO</h1>
-<div class="sub">تحلیل‌گر آماری ضرایب | نسخه پیشرفته</div>
-</header>
-
-<div class="card">
-<h2>➕ ثبت ضریب جدید</h2>
-<input id="multiplier" type="number" min="1" step="0.01" placeholder="مثلاً 2.45" inputmode="decimal">
-<button class="add" onclick="addValue()">ثبت ضریب</button>
-<p class="note">ضریب را دقیقاً همان‌طور که در بازی نمایش داده شده وارد کن.</p>
-</div>
-
-<div class="card">
-<h2>📊 آمار کلی</h2>
-<div class="stats">
-<div class="stat"><small>تعداد ثبت‌شده</small><strong id="count">۰</strong></div>
-<div class="stat"><small>میانگین ضرایب</small><strong id="avg">۰</strong></div>
-<div class="stat"><small>میانه ضرایب</small><strong id="median">۰</strong></div>
-<div class="stat"><small>بیشترین ضریب</small><strong id="max">۰</strong></div>
-<div class="stat"><small>کمترین ضریب</small><strong id="min">۰</strong></div>
-<div class="stat"><small>آخرین ضریب</small><strong id="last">۰</strong></div>
-</div>
-</div>
-
-<div class="card">
-<h2>📈 فراوانی ضرایب ثبت‌شده</h2>
-<div class="bars">
-<div class="bar">کمتر از ۲<strong id="low">۰</strong></div>
-<div class="bar">۲ تا ۵<strong id="mid">۰</strong></div>
-<div class="bar">۵ و بیشتر<strong id="high">۰</strong></div>
-</div>
-</div>
-
-<div class="card">
-<h2>📉 نمودار ۱۲ نتیجه اخیر</h2>
-<canvas id="chart" width="650" height="210"></canvas>
-</div>
-
-<div class="card">
-<h2>🧠 بررسی آماری آخرین نتایج</h2>
-<p id="analysis" class="note">هنوز داده‌ای ثبت نشده است.</p>
-<p class="note">این بخش فقط داده‌های واردشده را توصیف می‌کند و احتمال یا ضریب دور بعد را پیش‌بینی نمی‌کند.</p>
-</div>
-
-<div class="card">
-<h2>🗂 تاریخچه ضرایب</h2>
-<div id="history" class="history">هنوز ضریبی ثبت نشده است.</div>
-</div>
-
-<div class="card">
-<h2>⚙️ مدیریت اطلاعات</h2>
-<div class="actions">
-<button class="secondary" onclick="exportData()">دانلود اطلاعات</button>
-<button class="secondary" onclick="undoLast()">حذف آخرین ثبت</button>
-<button class="danger" onclick="clearData()">پاک کردن همه</button>
-</div>
-<p class="note">اطلاعات در حافظه همین مرورگر ذخیره می‌شود. پاک کردن داده‌های سایت یا مرورگر ممکن است آن‌ها را حذف کند.</p>
-</div>
-
-<footer>SHAHBET AI PRO • تحلیل آماری، نه پیش‌بینی قطعی</footer>
-</div>
-
-<script>
-const KEY = "shahbet_data";
-let values = [];
-
-function loadData(){
-  try{
-    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
-    if(Array.isArray(raw)){
-      values = raw.map(x => Number(typeof x === "object" ? (x.value ?? x.multiplier) : x))
-                  .filter(x => Number.isFinite(x) && x > 0);
-    }else if(raw && Array.isArray(raw.values)){
-      values = raw.values.map(Number).filter(x => Number.isFinite(x) && x > 0);
-    }
-  }catch(e){ values=[]; }
-}
-
-function saveData(){
-  localStorage.setItem(KEY, JSON.stringify(values));
-}
-
-function fa(n){
-  return Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2});
-}
-
-function addValue(){
-  const input=document.getElementById("multiplier");
-  const v=Number(input.value);
-  if(!Number.isFinite(v) || v<=0){
-    alert("لطفاً یک ضریب معتبر وارد کن.");
-    return;
-  }
-  values.push(Number(v.toFixed(2)));
-  saveData();
-  input.value="";
-  render();
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(values));
+  return true;
+ }catch(e){
+  showMessage("ذخیره‌سازی انجام نشد؛ فضای مرورگر را بررسی کن.");
+  return false;
+ }
 }
 
 function median(arr){
-  const s=[...arr].sort((a,b)=>a-b);
-  const m=Math.floor(s.length/2);
-  return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+ const sorted = [...arr].sort((a,b)=>a-b);
+ const m = Math.floor(sorted.length/2);
+ return sorted.length%2 ? sorted[m] : (sorted[m-1]+sorted[m])/2;
+}
+
+function add(){
+ const field = $("multiplier");
+ const v = Number(field.value);
+ if(field.value.trim()==="" || !Number.isFinite(v) || v<=0){
+  showMessage("یک ضریب معتبر بزرگ‌تر از صفر وارد کن.");
+  field.focus();
+  return;
+ }
+ values.push(Math.round(v*100)/100);
+ if(save()){
+  field.value="";
+  showMessage("ضریب با موفقیت ثبت شد.");
+  render();
+ }
+}
+
+function draw(){
+ const canvas=$("chart");
+ const ctx=canvas.getContext("2d");
+ const w=canvas.width,h=canvas.height;
+ ctx.clearRect(0,0,w,h);
+ const data=values.slice(-15);
+ if(!data.length){
+  ctx.fillStyle="#a5abc1";
+  ctx.font="17px Tahoma";
+  ctx.textAlign="center";
+  ctx.fillText("منتظر ثبت اولین ضریب",w/2,h/2);
+  return;
+ }
+ const maxValue=Math.max(5,...data);
+ const gap=12;
+ const barWidth=(w-gap*(data.length+1))/data.length;
+ data.forEach((v,i)=>{
+  const bh=Math.max(5,(v/maxValue)*145);
+  const x=gap+i*(barWidth+gap);
+  const y=177-bh;
+  const gradient=ctx.createLinearGradient(0,y,0,177);
+  gradient.addColorStop(0,"#c19aff");
+  gradient.addColorStop(1,"#6850c9");
+  ctx.fillStyle=gradient;
+  ctx.beginPath();
+  ctx.roundRect(x,y,barWidth,bh,5);
+  ctx.fill();
+  ctx.fillStyle="#f5f1ff";
+  ctx.font="12px Tahoma";
+  ctx.textAlign="center";
+  ctx.fillText(v.toFixed(1),x+barWidth/2,Math.max(13,y-7));
+ });
 }
 
 function render(){
-  const n=values.length;
-  const sum=values.reduce((a,b)=>a+b,0);
-  document.getElementById("count").textContent=fa(n);
-  document.getElementById("avg").textContent=n?fa(sum/n):"۰";
-  document.getElementById("median").textContent=n?fa(median(values)):"۰";
-  document.getElementById("max").textContent=n?fa(Math.max(...values)):"۰";
-  document.getElementById("min").textContent=n?fa(Math.min(...values)):"۰";
-  document.getElementById("last").textContent=n?fa(values[n-1]):"۰";
+ const n=values.length;
+ const sum=values.reduce((a,b)=>a+b,0);
+ $("count").textContent=fmt(n);
+ $("avg").textContent=n?fmt(sum/n):"۰";
+ $("median").textContent=n?fmt(median(values)):"۰";
+ $("max").textContent=n?fmt(Math.max(...values)):"۰";
+ $("min").textContent=n?fmt(Math.min(...values)):"۰";
+ $("last").textContent=n?fmt(values[n-1]):"۰";
 
-  const low=values.filter(x=>x<2).length;
-  const mid=values.filter(x=>x>=2 && x<5).length;
-  const high=values.filter(x=>x>=5).length;
-  document.getElementById("low").textContent=fa(low);
-  document.getElementById("mid").textContent=fa(mid);
-  document.getElementById("high").textContent=fa(high);
+ $("low").textContent=fmt(values.filter(v=>v<2).length);
+ $("mid").textContent=fmt(values.filter(v=>v>=2&&v<5).length);
+ $("high").textContent=fmt(values.filter(v=>v>=5).length);
 
-  const history=document.getElementById("history");
-  history.innerHTML=n
-    ? [...values].reverse().map((v,i)=>
-      `<div class="item"><span>ثبت ${fa(n-i)}</span><b>${fa(v)}x</b></div>`
-    ).join("")
-    : "هنوز ضریبی ثبت نشده است.";
-
-  const recent=values.slice(-20);
-  if(!n){
-    document.getElementById("analysis").textContent="برای شروع، چند ضریب ثبت کن.";
-  }else{
-    const recentAvg=recent.reduce((a,b)=>a+b,0)/recent.length;
-    const recentLow=recent.filter(x=>x<2).length;
-    const recentHigh=recent.filter(x=>x>=5).length;
-    document.getElementById("analysis").textContent=
-      `در مجموع ${fa(n)} ضریب ثبت شده است. در ${fa(recent.length)} نتیجه اخیر، میانگین ${fa(recentAvg)} بوده؛ ${fa(recentLow)} نتیجه زیر ۲ و ${fa(recentHigh)} نتیجه ۵ یا بیشتر بوده است. این اعداد فقط خلاصه سوابق هستند.`;
-  }
-  drawChart();
-}
-
-function drawChart(){
-  const c=document.getElementById("chart");
-  const ctx=c.getContext("2d");
-  ctx.clearRect(0,0,c.width,c.height);
-  const data=values.slice(-12);
-  if(!data.length){
-    ctx.fillStyle="#9eafc5";
-    ctx.font="18px Tahoma";
-    ctx.textAlign="center";
-    ctx.fillText("هنوز داده‌ای وجود ندارد",c.width/2,110);
-    return;
-  }
-  const max=Math.max(5,...data);
-  const gap=12, count=data.length;
-  const bw=(c.width-gap*(count+1))/count;
-  data.forEach((v,i)=>{
-    const h=Math.max(5,(v/max)*145);
-    const x=gap+i*(bw+gap);
-    const y=175-h;
-    ctx.fillStyle="#43e6b0";
-    ctx.fillRect(x,y,bw,h);
-    ctx.fillStyle="#f1f5f9";
-    ctx.font="13px Tahoma";
-    ctx.textAlign="center";
-    ctx.fillText(v.toFixed(1),x+bw/2,y-8);
+ const history=$("history");
+ if(!n){
+  history.innerHTML='<div class="empty">هنوز اطلاعاتی ثبت نشده است.</div>';
+ }else{
+  history.innerHTML="";
+  values.slice().reverse().forEach((v,i)=>{
+   const row=document.createElement("div");
+   row.className="entry";
+   const label=document.createElement("span");
+   label.textContent="ثبت شماره "+fmt(n-i);
+   const value=document.createElement("b");
+   value.textContent=v.toFixed(2)+"x";
+   row.append(label,value);
+   history.appendChild(row);
   });
+ }
+
+ if(n){
+  const recent=values.slice(-20);
+  const average=recent.reduce((a,b)=>a+b,0)/recent.length;
+  const under=recent.filter(v=>v<2).length;
+  const over=recent.filter(v=>v>=5).length;
+  $("analysis").textContent=
+   "تعداد کل داده‌ها: "+fmt(n)+
+   " | میانگین ۲۰ نتیجه اخیر یا کمتر: "+fmt(average)+
+   " | نتایج زیر ۲: "+fmt(under)+
+   " | نتایج ۵ و بالاتر: "+fmt(over)+
+   ". این گزارش توصیف آماری داده‌های ثبت‌شده است و نشانه‌ای قطعی از نتیجه آینده نیست.";
+ }else{
+  $("analysis").textContent="هنوز داده‌ای ثبت نشده است. ابتدا چند ضریب وارد کن.";
+ }
+ draw();
 }
 
-function undoLast(){
-  if(!values.length)return;
-  values.pop();
-  saveData();
-  render();
+function undo(){
+ if(!values.length){showMessage("چیزی برای حذف وجود ندارد.");return;}
+ values.pop();
+ save();
+ render();
+ showMessage("آخرین ثبت حذف شد.");
 }
 
-function clearData(){
-  if(!confirm("مطمئنی می‌خواهی تمام ضرایب ثبت‌شده پاک شوند؟"))return;
-  values=[];
-  saveData();
-  render();
+function clearAll(){
+ if(!values.length){showMessage("تاریخچه خالی است.");return;}
+ if(!confirm("تمام ضرایب ذخیره‌شده پاک شوند؟"))return;
+ values=[];
+ save();
+ render();
+ showMessage("اطلاعات پاک شد.");
 }
 
-function exportData(){
-  const content="ردیف,ضریب\n"+values.map((v,i)=>`${i+1},${v}`).join("\n");
-  const blob=new Blob(["\uFEFF"+content],{type:"text/csv;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="shahbet-statistics.csv";
-  a.click();
-  URL.revokeObjectURL(url);
+function exportCSV(){
+ const rows=[["ردیف","ضریب"]];
+ values.forEach((v,i)=>rows.push([i+1,v]));
+ const csv="\uFEFF"+rows.map(row=>row.join(",")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="AMiRrsAYi-AI-PRO-report.csv";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ showMessage("گزارش آماده دانلود است.");
 }
 
-document.getElementById("multiplier").addEventListener("keydown",e=>{
-  if(e.key==="Enter")addValue();
+$("addBtn").addEventListener("click",add);
+$("multiplier").addEventListener("keydown",e=>{
+ if(e.key==="Enter")add();
 });
+$("undoBtn").addEventListener("click",undo);
+$("clearBtn").addEventListener("click",clearAll);
+$("exportBtn").addEventListener("click",exportCSV);
 
-loadData();
+load();
 render();
+})();
 </script>
 </body>
 </html>
