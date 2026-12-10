@@ -3,278 +3,220 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080714">
-<title>AMiRrsAYi PRO</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090617">
+<title>AMiRrsAYi AI PRO</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080714;
- color:white;
- font-family:Tahoma,Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+ margin:0;background:#090617;color:white;
+ font-family:Tahoma,Arial;min-height:100vh;
 }
-body:before{
- content:"";
- position:fixed;
- inset:-50%;
- background:
- radial-gradient(circle at 30% 30%,#6724c855,transparent 35%),
- radial-gradient(circle at 80% 65%,#00c8ff22,transparent 35%);
- animation:ambient 12s infinite alternate;
- z-index:-1;
-}
-@keyframes ambient{
- from{transform:translate(-3%,-2%) rotate(0deg)}
- to{transform:translate(3%,2%) rotate(12deg)}
-}
-.container{max-width:520px;margin:auto;padding:20px}
-.header{text-align:center;padding:25px 0}
+.app{max-width:500px;margin:auto;padding:17px}
+header{text-align:center;padding:22px 0}
 .logo{
  font-size:29px;font-weight:900;letter-spacing:2px;
- background:linear-gradient(90deg,#00eaff,#c66bff,#ff42c8);
+ background:linear-gradient(90deg,#00eaff,#c16aff,#ff40c9);
  background-clip:text;color:transparent;
- text-shadow:0 0 25px #a83cff55;
- animation:glow 2s infinite alternate;
 }
-@keyframes glow{to{filter:brightness(1.7)}}
-.subtitle{color:#aaa;font-size:11px;margin-top:10px;letter-spacing:3px}
-.line{
- height:2px;width:75%;margin:20px auto;
- background:linear-gradient(90deg,transparent,#a34cff,transparent);
-}
+.sub{font-size:10px;color:#a89bbd;margin-top:8px;letter-spacing:2px}
 .card{
- background:linear-gradient(145deg,#19142b,#100e1d);
- border:1px solid #ffffff16;
- border-radius:20px;
- padding:20px;margin:17px 0;
- box-shadow:0 10px 35px #0008,0 0 20px #872aff12;
+ background:linear-gradient(145deg,#1d1530,#100d1c);
+ border:1px solid #ffffff19;border-radius:20px;
+ padding:17px;margin:14px 0;
+ box-shadow:0 8px 28px #0007;
 }
-.section-title{font-size:13px;color:#c9a3ff;margin-bottom:17px}
-.display{
- text-align:center;
- padding:28px 10px;
- border-radius:20px;
- background:radial-gradient(circle,#38205d,#151024 70%);
- border:1px solid #a34cff55;
- position:relative;overflow:hidden;
+.heading{color:#c89bff;font-size:13px;margin-bottom:15px}
+.hero{
+ text-align:center;padding:22px 8px;
+ border-radius:17px;background:radial-gradient(circle,#412267,#151024);
+ border:1px solid #9d5bdb55;
 }
-.display:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(110deg,transparent,#ffffff0c,transparent);
- transform:translateX(-100%);
- animation:shine 4s infinite;
+.big{font-size:48px;font-weight:bold;color:#d9a1ff;
+ text-shadow:0 0 20px #a84cff;direction:ltr}
+.small{color:#b4a1cb;font-size:11px;margin-top:9px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#ffffff09;padding:13px 5px;text-align:center;border-radius:12px}
+.stat b{display:block;color:#62eaff;font-size:18px;direction:ltr}
+.stat span{font-size:10px;color:#aaa;display:block;margin-top:7px}
+input{
+ width:100%;padding:15px;background:#0d0a19;
+ color:white;border:1px solid #7952a5;
+ border-radius:12px;font-size:17px;outline:none;
 }
-@keyframes shine{to{transform:translateX(100%)}}
-.multiplier{
- font-size:64px;font-weight:900;color:#fff;
- text-shadow:0 0 15px #ae64ff,0 0 40px #8e32ff;
- direction:ltr;
- transition:.2s;
-}
-.multiplier.pulse{animation:pulse .5s}
-@keyframes pulse{
- 50%{transform:scale(1.12);color:#64f8ff}
-}
-.status{color:#bba4d7;font-size:12px;margin-top:12px}
 button{
- border:0;border-radius:13px;padding:14px 18px;
- font-weight:bold;font-size:13px;cursor:pointer;
- color:white;transition:.2s;
+ border:0;border-radius:12px;padding:13px;
+ color:white;font-weight:bold;font-size:13px;
+ cursor:pointer;
 }
-button:active{transform:scale(.94)}
-.start{background:linear-gradient(100deg,#853cff,#c43bff);box-shadow:0 0 20px #9b42ff66}
-.stop{background:#29243c;border:1px solid #9c76c9}
-.reset{background:#202d42;border:1px solid #3976a7}
-.buttons{display:flex;gap:9px;margin-top:20px}
-.buttons button{flex:1}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+.primary{background:linear-gradient(90deg,#783cff,#c03cff)}
+.secondary{background:#302343;border:1px solid #67478b}
+.danger{background:#54223a}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1}
+.history{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:#2c1b42;color:#d6aaff;padding:9px 12px;border-radius:9px;font-size:12px;direction:ltr}
+.chip.high{background:#123d32;color:#65ffcc}
+.chip.low{background:#3c281c;color:#ffc17d}
+.stream{display:flex;gap:9px;overflow:hidden;direction:ltr}
+.live{
+ flex:0 0 auto;background:#27183e;border-radius:10px;
+ padding:12px;color:#c89bff;font-weight:bold;
+ animation:float 2s infinite alternate;
 }
-.stat{
- background:#ffffff08;border:1px solid #ffffff13;
- border-radius:14px;padding:15px 5px;text-align:center
-}
-.stat strong{display:block;color:#62eaff;font-size:20px;direction:ltr}
-.stat span{font-size:10px;color:#aaa;display:block;margin-top:8px}
-.history{display:flex;flex-wrap:wrap;gap:8px}
-.item{
- background:#251b39;border:1px solid #68419b;
- padding:10px 13px;border-radius:10px;
- color:#d5a9ff;font-weight:bold;font-size:13px;
- direction:ltr;
-}
-.item.high{color:#64ffd1;border-color:#1a9c78;background:#12352c}
-.item.low{color:#ffb36b;border-color:#9c632c;background:#392519}
-.progress{
- height:7px;background:#28223a;border-radius:20px;
- overflow:hidden;margin-top:15px
-}
-.bar{
- height:100%;width:0%;
- background:linear-gradient(90deg,#713bff,#00eaff);
- border-radius:20px;transition:width .3s
-}
-.footer{text-align:center;color:#716b83;font-size:10px;padding:25px 0}
-.badge{
- display:inline-block;background:#25193b;color:#c99aff;
- padding:7px 13px;border-radius:20px;font-size:10px;
- margin-bottom:15px
-}
+@keyframes float{to{transform:translateY(-5px)}}
+.note{font-size:11px;color:#aa9bbd;line-height:2}
+.footer{text-align:center;color:#756b88;font-size:10px;padding:25px}
 </style>
 </head>
-
 <body>
-<div class="container">
+<div class="app">
+<header>
+ <div style="color:#c48bff;font-size:10px">✦ EXCLUSIVE EDITION ✦</div>
+ <div class="logo">AMiRrsAYi</div>
+ <div class="sub">AI CRASH STATISTICS • PRO</div>
+</header>
 
- <header class="header">
-  <div class="badge">✦ SPECIAL EDITION ✦</div>
-  <div class="logo">AMiRrsAYi</div>
-  <div class="subtitle">CRASH EXPERIENCE • NEON EDITION</div>
-  <div class="line"></div>
- </header>
-
- <div class="card">
-  <div class="section-title">◈ نمایشگر ضریب متحرک</div>
-  <div class="display">
-   <div class="multiplier" id="number">1.00x</div>
-   <div class="status" id="status">آماده شروع نمایش آزمایشی</div>
-  </div>
-  <div class="buttons">
-   <button class="start" onclick="start()">▶ شروع</button>
-   <button class="stop" onclick="pause()">Ⅱ توقف</button>
-   <button class="reset" onclick="reset()">↻ ریست</button>
-  </div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
+<div class="card">
+ <div class="heading">◈ نمایشگر ضرایب متحرک نمایشی</div>
+ <div class="stream" id="stream"></div>
+ <div class="hero" style="margin-top:15px">
+  <div class="big" id="live">1.00x</div>
+  <div class="small">LIVE DISPLAY • DEMO ONLY</div>
  </div>
+</div>
 
- <div class="card">
-  <div class="section-title">◈ داشبورد آماری نمایشی</div>
-  <div class="stats">
-   <div class="stat">
-    <strong id="rounds">0</strong>
-    <span>دور نمایشی</span>
-   </div>
-   <div class="stat">
-    <strong id="peak">1.00x</strong>
-    <span>بیشترین ضریب</span>
-   </div>
-   <div class="stat">
-    <strong id="average">0.00x</strong>
-    <span>میانگین</span>
-   </div>
-  </div>
+<div class="card">
+ <div class="heading">◈ ثبت ضریب جدید</div>
+ <input id="entry" type="number" step="0.01" min="1" placeholder="مثلاً 2.45">
+ <div class="row">
+  <button class="primary" onclick="add()">+ ثبت ضریب</button>
+  <button class="secondary" onclick="document.getElementById('entry').value=''">پاک کردن ورودی</button>
  </div>
+ <p class="note">ضرایب ثبت‌شده در حافظه گوشی ذخیره می‌شوند.</p>
+</div>
 
- <div class="card">
-  <div class="section-title">◈ تاریخچه ضرایب آزمایشی</div>
-  <div class="history" id="history">
-   <span style="color:#777;font-size:12px">هنوز داده‌ای ثبت نشده است...</span>
-  </div>
+<div class="card">
+ <div class="heading">◈ آمار و تحلیل</div>
+ <div class="grid">
+  <div class="stat"><b id="count">0</b><span>تعداد</span></div>
+  <div class="stat"><b id="avg">0.00x</b><span>میانگین</span></div>
+  <div class="stat"><b id="max">0.00x</b><span>بیشترین</span></div>
+  <div class="stat"><b id="min">0.00x</b><span>کمترین</span></div>
+  <div class="stat"><b id="low">0</b><span>زیر 2x</span></div>
+  <div class="stat"><b id="high">0</b><span>بالای 2x</span></div>
  </div>
+</div>
 
- <div class="card">
-  <div class="section-title">◈ اطلاعات سیستم</div>
-  <p style="font-size:12px;color:#aaa;line-height:2.2">
-   وضعیت رابط کاربری:
-   <span style="color:#60ffc6">فعال</span><br>
-   موتور انیمیشن: NEON ENGINE<br>
-   حالت نمایش: آزمایشی و تصادفی<br>
-   مالک رابط: AMiRrsAYi
-  </p>
+<div class="card">
+ <div class="heading">◈ تخمین آماری دور بعد</div>
+ <div class="hero">
+  <div class="big" style="font-size:25px" id="estimate">داده کافی نیست</div>
+  <div class="small" id="estimateInfo">حداقل 10 ضریب ثبت کن</div>
  </div>
+ <p class="note">این تخمین صرفاً خلاصه آماری سوابق است. دور بعدی بازی مستقل و غیرقابل پیش‌بینی قطعی است. هیچ عددی تضمین برد نیست.</p>
+</div>
 
- <div class="footer">
-  DESIGNED FOR AMiRrsAYi ♥<br><br>
-  این ابزار صرفاً جهت نمایش و آزمایش است.
-  هیچ ضریبی را پیش‌بینی یا تضمین نمی‌کند.
+<div class="card">
+ <div class="heading">◈ تاریخچه ضرایب</div>
+ <div class="history" id="history"></div>
+ <div class="row">
+  <button class="secondary" onclick="backup()">⬇ پشتیبان</button>
+  <button class="secondary" onclick="restoreFile.click()">⬆ بازیابی</button>
+  <button class="danger" onclick="clearData()">حذف همه</button>
  </div>
+ <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restore(this)">
+</div>
 
+<div class="footer">AMiRrsAYi AI PRO • MADE WITH LOVE ♥</div>
 </div>
 
 <script>
-let running=false;
-let timer=null;
-let value=1;
-let rounds=0;
-let peak=1;
-let total=0;
-let history=[];
+const KEY='amirrsayi_crash_v1';
+let data=[];
+try{
+ data=JSON.parse(localStorage.getItem(KEY)||'[]');
+ if(!Array.isArray(data))data=[];
+}catch(e){data=[];}
 
-const number=document.getElementById("number");
-const statusText=document.getElementById("status");
-
-function start(){
- if(running)return;
- running=true;
- statusText.textContent="انیمیشن در حال اجراست...";
- timer=setInterval(()=>{
-   value += Math.random()*.17 + .01;
-   if(value>15)value=1;
-   update();
- },150);
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
 }
-
-function pause(){
- running=false;
- clearInterval(timer);
- statusText.textContent="نمایش متوقف شد";
+function add(){
+ const el=document.getElementById('entry');
+ const n=Number(el.value);
+ if(!Number.isFinite(n)||n<1||n>100000){
+  alert('یک ضریب معتبر وارد کن');return;
+ }
+ data.push(Number(n.toFixed(2)));
+ save();
+ el.value='';
 }
-
-function reset(){
- pause();
- value=1;
- rounds=0;
- peak=1;
- total=0;
- history=[];
- number.textContent="1.00x";
- document.getElementById("rounds").textContent="0";
- document.getElementById("peak").textContent="1.00x";
- document.getElementById("average").textContent="0.00x";
- document.getElementById("history").innerHTML=
- '<span style="color:#777;font-size:12px">هنوز داده‌ای ثبت نشده است...</span>';
- document.getElementById("bar").style.width="0%";
- statusText.textContent="آماده شروع نمایش آزمایشی";
-}
-
-function update(){
- number.textContent=value.toFixed(2)+"x";
- number.classList.remove("pulse");
- void number.offsetWidth;
- number.classList.add("pulse");
-
- document.getElementById("bar").style.width=
- Math.min(value/15*100,100)+"%";
-
- if(value>=15){
-   rounds++;
-   total+=value;
-   peak=Math.max(peak,value);
-   history.unshift(value.toFixed(2));
-   history=history.slice(0,12);
-   renderStats();
-   pause();
-   statusText.textContent="پایان دور نمایشی";
+function render(){
+ const nums=data;
+ const sum=nums.reduce((a,b)=>a+b,0);
+ const avg=nums.length?sum/nums.length:0;
+ const set=(id,v)=>document.getElementById(id).textContent=v;
+ set('count',nums.length);
+ set('avg',avg.toFixed(2)+'x');
+ set('max',nums.length?Math.max(...nums).toFixed(2)+'x':'0.00x');
+ set('min',nums.length?Math.min(...nums).toFixed(2)+'x':'0.00x');
+ set('low',nums.filter(x=>x<2).length);
+ set('high',nums.filter(x=>x>=2).length);
+ document.getElementById('history').innerHTML=
+ nums.slice().reverse().slice(0,100).map(n=>
+ `<span class="chip ${n>=5?'high':n<2?'low':''}">${n.toFixed(2)}x</span>`
+ ).join('');
+ if(nums.length>=10){
+  const recent=nums.slice(-20);
+  const mean=recent.reduce((a,b)=>a+b,0)/recent.length;
+  set('estimate','میانگین اخیر: '+mean.toFixed(2)+'x');
+  set('estimateInfo','فقط آمار 20 نتیجه اخیر؛ پیش‌بینی نیست');
+ }else{
+  set('estimate','داده کافی نیست');
+  set('estimateInfo','حداقل 10 ضریب ثبت کن');
  }
 }
-
-function renderStats(){
- document.getElementById("rounds").textContent=rounds;
- document.getElementById("peak").textContent=peak.toFixed(2)+"x";
- document.getElementById("average").textContent=
- (total/rounds).toFixed(2)+"x";
-
- document.getElementById("history").innerHTML=
- history.map(v=>{
-   let n=parseFloat(v);
-   let cls=n>=5?"high":n<2?"low":"";
-   return `<span class="item ${cls}">${v}x</span>`;
- }).join("");
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='AMiRrsAYi-backup.json';
+ a.click();URL.revokeObjectURL(url);
 }
+function restore(input){
+ const f=input.files[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);
+   if(!Array.isArray(parsed)||!parsed.every(x=>Number.isFinite(x)&&x>=1&&x<=100000)){
+    throw Error();
+   }
+   data=parsed.map(x=>Number(Number(x).toFixed(2)));
+   save();alert('بازیابی انجام شد');
+  }catch(e){alert('فایل پشتیبان معتبر نیست');}
+  input.value='';
+ };
+ reader.readAsText(f);
+}
+function clearData(){
+ if(confirm('تمام ضرایب ذخیره‌شده حذف شوند؟')){
+  data=[];save();
+ }
+}
+function animate(){
+ const vals=Array.from({length:6},()=>((Math.random()*8)+1).toFixed(2));
+ document.getElementById('stream').innerHTML=
+ vals.map(x=>`<div class="live">${x}x</div>`).join('');
+ document.getElementById('live').textContent=
+ (Math.random()*8+1).toFixed(2)+'x';
+}
+setInterval(animate,1200);
+animate();
+render();
 </script>
 </body>
 </html>
+
