@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,481 +6,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090817">
 <title>AMIR🫰🏻MAHI | ANALYZER AI PRO+</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;padding:18px 13px 35px;
- background:radial-gradient(circle at top,#20113e,#090817 55%,#05040c);
- color:#fff;font-family:Tahoma,Arial,sans-serif;
- min-height:100vh;overflow-x:hidden
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(circle at 15% 30%,#812dff18,transparent 30%),
- radial-gradient(circle at 85% 70%,#00d9ff13,transparent 35%);
- z-index:-1
-}
+:root{--cyan:#00eaff;--purple:#b77aff;--pink:#ff65d5;--green:#5affce;--orange:#ffb36b}
+body{margin:0;padding:18px 13px 35px;background:radial-gradient(circle at 50% -10%,#382064 0,#17102d 32%,#090817 72%);color:#fff;font-family:Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 25%,#812dff20,transparent 30%),radial-gradient(circle at 88% 72%,#00d9ff16,transparent 35%);z-index:-2}
+.float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.floatnum{position:absolute;color:#a66aff20;font-size:17px;font-weight:bold;animation:floatUp 13s linear infinite;text-shadow:0 0 14px #9e54ff55}
+@keyframes floatUp{from{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:1}to{transform:translateY(-15vh) rotate(25deg);opacity:0}}
 .container{max-width:520px;margin:auto;position:relative}
 .header{text-align:center;padding:18px 5px 22px}
-.logo{
- font-size:30px;font-weight:900;letter-spacing:1px;
- background:linear-gradient(90deg,#00eaff,#c68aff,#ff65d5);
- -webkit-background-clip:text;background-clip:text;color:transparent;
- text-shadow:0 0 25px #a64dff55
-}
-.subtitle{font-size:13px;color:#bba2ff;letter-spacing:4px;margin-top:9px}
-.tagline{font-size:11px;color:#8f8aa9;margin-top:12px}
-.card{
- background:linear-gradient(145deg,#19142b,#100e1e);
- border:1px solid #8e55d955;border-radius:19px;
- padding:17px;margin-bottom:15px;
- box-shadow:0 8px 28px #0006,0 0 20px #853dff0b
-}
-.heading{
- color:#d5b6ff;font-size:13px;font-weight:bold;
- margin-bottom:15px;letter-spacing:1px
-}
-.input{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #7545a8;background:#090817;
- color:white;font-size:19px;text-align:center;outline:none
-}
-.input:focus{border-color:#00eaff;box-shadow:0 0 12px #00eaff33}
-.btn{
- width:100%;border:0;border-radius:12px;padding:14px;
- margin-top:11px;font-size:14px;font-weight:bold;cursor:pointer;
- color:#080817;background:linear-gradient(90deg,#00eaff,#b77aff);
-}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px;background:linear-gradient(90deg,var(--cyan),#c68aff,var(--pink),var(--cyan));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 13px #a64dff55)}
+@keyframes shine{to{background-position:250% center}}
+.subtitle{font-size:13px;color:#d0b4ff;letter-spacing:4px;margin-top:9px}
+.tagline{font-size:11px;color:#aaa0c2;margin-top:12px}
+.live-pill{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:7px 12px;border:1px solid #5affce55;border-radius:30px;background:#5affce0c;color:#8fffe0;font-size:10px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7);box-shadow:0 0 2px var(--green)}}
+.card{background:linear-gradient(145deg,#1b1530eF,#100d20f2);border:1px solid #8e55d966;border-radius:19px;padding:17px;margin-bottom:15px;box-shadow:0 8px 28px #0007,0 0 22px #853dff12;position:relative;overflow:hidden;animation:cardIn .55s ease both}
+.card:before{content:"";position:absolute;inset:0 auto 0 -70%;width:35%;background:linear-gradient(90deg,transparent,#ffffff08,transparent);transform:skewX(-18deg);animation:cardSweep 9s ease-in-out infinite;pointer-events:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardSweep{0%,65%{left:-70%}100%{left:130%}}
+.heading{color:#dfc7ff;font-size:13px;font-weight:bold;margin-bottom:15px;letter-spacing:1px}
+.input{width:100%;padding:15px;border-radius:12px;border:1px solid #7545a8;background:#090817;color:white;font-size:19px;text-align:center;outline:none;transition:.25s}
+.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00eaff16,0 0 18px #00eaff35}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;margin-top:11px;font-size:14px;font-weight:bold;cursor:pointer;color:#080817;background:linear-gradient(100deg,var(--cyan),#8d8aff,var(--pink));background-size:200% 100%;box-shadow:0 5px 18px #7d58ff25;transition:transform .2s,box-shadow .2s;animation:buttonGlow 5s linear infinite}
+@keyframes buttonGlow{to{background-position:200% 0}}
 .btn:active{transform:scale(.98)}
-.btn.secondary{
- color:#e7d8ff;background:#30234a;border:1px solid #7955a5
-}
-.btn.danger{color:#ffd9df;background:#421d32;border:1px solid #9c426b}
-.stats{
- display:grid;grid-template-columns:repeat(2,1fr);gap:10px
-}
-.stat{
- background:#0d0b19;border:1px solid #4d356a;
- border-radius:13px;padding:13px 8px;text-align:center
-}
-.stat small{display:block;color:#a89bbd;font-size:10px;margin-bottom:9px}
-.stat strong{font-size:20px;color:#62eaff}
-.chart-wrap{height:225px;width:100%;position:relative}
+.btn.secondary{color:#e7d8ff;background:#30234a;border:1px solid #7955a5;animation:none}
+.btn.danger{color:#ffd9df;background:#421d32;border:1px solid #9c426b;animation:none}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:linear-gradient(145deg,#100d20,#0b0916);border:1px solid #4d356a;border-radius:13px;padding:13px 8px;text-align:center;transition:.25s}
+.stat:hover{border-color:#a66aff;box-shadow:0 0 15px #a66aff22;transform:translateY(-2px)}
+.stat small{display:block;color:#b8abc9;font-size:10px;margin-bottom:9px}
+.stat strong{font-size:20px;color:#62eaff;text-shadow:0 0 12px #00eaff25}
+.chart-wrap{height:245px;width:100%;position:relative}
 canvas{width:100%;height:100%;display:block}
-.chart-info{
- display:flex;justify-content:space-between;gap:8px;
- color:#aaa0bd;font-size:10px;margin-top:10px
-}
-.history{
- max-height:270px;overflow-y:auto
-}
-.history-row{
- display:flex;justify-content:space-between;align-items:center;
- padding:11px 9px;border-bottom:1px solid #ffffff12;font-size:12px
-}
-.multiplier{color:#65f5d0;font-weight:bold;font-size:14px}
-.empty{text-align:center;color:#8f879f;font-size:12px;padding:20px 5px}
-.note{font-size:10px;color:#9e94b2;line-height:2;margin-top:12px}
-.ticket-item{
- background:#0c0a18;border:1px solid #44305e;
- border-radius:10px;padding:11px;margin-top:9px;
- font-size:11px;line-height:1.9;overflow-wrap:anywhere
-}
-.footer{text-align:center;color:#716984;font-size:10px;margin:22px 0}
-.float-layer{
- position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1
-}
-.floatnum{
- position:absolute;color:#a66aff18;font-size:17px;font-weight:bold;
- animation:floatUp 13s linear infinite
-}
-@keyframes floatUp{
- from{transform:translateY(110vh) rotate(0deg);opacity:0}
- 15%{opacity:1}
- to{transform:translateY(-15vh) rotate(25deg);opacity:0}
-}
-.file-label{
- display:block;text-align:center;padding:12px;margin-top:10px;
- background:#211936;border:1px solid #65468c;border-radius:11px;
- color:#d9c4ff;font-size:12px;cursor:pointer
-}
+.chart-info{display:flex;justify-content:space-between;gap:8px;color:#aaa0bd;font-size:10px;margin-top:10px}
+.chart-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:12px;color:#a99bbd;font-size:10px}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px}
+.history{max-height:270px;overflow-y:auto}
+.history-row{display:flex;justify-content:space-between;align-items:center;padding:11px 9px;border-bottom:1px solid #ffffff12;font-size:12px}
+.multiplier{color:var(--green);font-weight:bold;font-size:14px}
+.empty{text-align:center;color:#9a91aa;font-size:12px;padding:20px 5px}
+.note{font-size:10px;color:#a69ab8;line-height:2;margin-top:12px}
+.ticket-item{background:#0c0a18;border:1px solid #44305e;border-radius:10px;padding:11px;margin-top:9px;font-size:11px;line-height:1.9;overflow-wrap:anywhere}
+.footer{text-align:center;color:#827792;font-size:10px;margin:22px 0}
+.file-label{display:block;text-align:center;padding:12px;margin-top:10px;background:#211936;border:1px solid #65468c;border-radius:11px;color:#e0ceff;font-size:12px;cursor:pointer}
 input[type=file]{display:none}
+.new-record{animation:recordFlash .7s ease}
+@keyframes recordFlash{0%{background:#00eaff24}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
 <div class="float-layer" id="floating"></div>
-
 <div class="container">
+<header class="header">
+ <div class="logo">AMIR🫰🏻MAHI</div>
+ <div class="subtitle">ANALYZER AI PRO+</div>
+ <div class="tagline">CRASH MULTIPLIER ANALYSIS SYSTEM</div>
+ <div class="live-pill"><span class="live-dot"></span> سیستم آماده ثبت و تحلیل آماری</div>
+</header>
 
- <header class="header">
-  <div class="logo">AMIR🫰🏻MAHI</div>
-  <div class="subtitle">ANALYZER AI PRO+</div>
-  <div class="tagline">CRASH MULTIPLIER ANALYSIS SYSTEM</div>
- </header>
+<section class="card">
+ <div class="heading">◈ ثبت ضریب جدید</div>
+ <input class="input" id="multiplierInput" type="text" inputmode="decimal" placeholder="مثلاً 2.45" autocomplete="off">
+ <button class="btn" onclick="addMultiplier()">＋ ثبت ضریب</button>
+ <div class="note">ضریب واقعی هر دور را وارد کن تا در آمار و نمودار ذخیره شود.</div>
+</section>
 
- <section class="card">
-  <div class="heading">◈ ثبت ضریب جدید</div>
-  <input class="input" id="multiplierInput"
-   type="text" inputmode="decimal" placeholder="مثلاً 2.45">
-  <button class="btn" onclick="addMultiplier()">＋ ثبت ضریب</button>
-  <div class="note">ضریب واقعی هر دور را وارد کن تا در آمار و نمودار ذخیره شود.</div>
- </section>
-
- <section class="card">
-  <div class="heading">◈ LIVE MULTIPLIER CHART</div>
-  <div style="display:flex;justify-content:space-between;margin-bottom:12px">
-   <span style="font-size:11px;color:#aaa">روند ضرایب ثبت‌شده</span>
-   <span id="chartCount" style="font-size:11px;color:#62eaff">0 رکورد</span>
-  </div>
-  <div class="chart-wrap">
-   <canvas id="multiplierChart"></canvas>
-  </div>
-  <div class="chart-info">
-   <span>قدیمی‌تر ← جدیدتر</span>
-   <span id="lastMultiplier" style="color:#c78aff">آخرین ضریب: --</span>
-  </div>
-  <div class="note">این نمودار فقط ضرایب ثبت‌شده را نمایش می‌دهد و پیش‌بینی نتیجه دور بعد نیست.</div>
- </section>
-
- <section class="card">
-  <div class="heading">◈ آمار و تحلیل اطلاعات</div>
-  <div class="stats">
-   <div class="stat"><small>تعداد کل ضرایب</small><strong id="total">0</strong></div>
-   <div class="stat"><small>میانگین کل</small><strong id="average">--</strong></div>
-   <div class="stat"><small>بیشترین ضریب</small><strong id="maximum">--</strong></div>
-   <div class="stat"><small>کمترین ضریب</small><strong id="minimum">--</strong></div>
-   <div class="stat"><small>ضرایب کمتر از 2x</small><strong id="below">0</strong></div>
-   <div class="stat"><small>ضرایب 2x و بالاتر</small><strong id="above">0</strong></div>
-  </div>
-  <div class="stat" style="margin-top:10px">
-   <small>میانگین 20 ضریب آخر</small>
-   <strong id="recentAverage">--</strong>
-  </div>
-  <div class="note">این اعداد فقط آمار گذشته هستند. نتایج بازی تصادفی‌اند و این تحلیل تضمین‌کننده نتیجه آینده نیست.</div>
- </section>
-
- <section class="card">
-  <div class="heading">◈ تاریخچه ضرایب</div>
-  <div class="history" id="history">
-   <div class="empty">هنوز ضریبی ثبت نشده است.</div>
-  </div>
-  <button class="btn secondary" onclick="exportData()">⬇ دریافت فایل پشتیبان</button>
-  <label class="file-label">
-   ⬆ بازیابی اطلاعات از فایل پشتیبان
-   <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
-  </label>
-  <button class="btn danger" onclick="clearData()">پاک کردن تمام تاریخچه</button>
- </section>
-
- <section class="card">
-  <div class="heading">◈ پشتیبانی و ارسال تیکت</div>
-  <input class="input" id="ticketTitle" placeholder="موضوع پیام" style="font-size:13px;margin-bottom:10px">
-  <textarea class="input" id="ticketMessage" rows="4"
-   placeholder="پیام خود را بنویس..." style="font-size:13px;resize:vertical"></textarea>
-  <button class="btn" onclick="sendTicket()">✉ ثبت تیکت پشتیبانی</button>
-  <div class="note">تیکت‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند و برای پشتیبانی واقعی باید سرور متصل شود.</div>
-  <div id="ticketList"></div>
- </section>
-
- <div class="footer">
-  AMIR🫰🏻MAHI · ANALYZER AI PRO+<br>
-  ساخته‌شده با عشق ❤️
+<section class="card">
+ <div class="heading">◈ LIVE MULTIPLIER CHART</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+  <span style="font-size:11px;color:#aaa">روند ضرایب ثبت‌شده</span>
+  <span id="chartCount" style="font-size:11px;color:#62eaff">0 رکورد</span>
  </div>
+ <div class="chart-wrap"><canvas id="multiplierChart"></canvas></div>
+ <div class="chart-info"><span>قدیمی‌تر ← جدیدتر</span><span id="lastMultiplier" style="color:#c78aff">آخرین ضریب: --</span></div>
+ <div class="chart-legend">
+  <span><i class="legend-dot" style="background:#5affce"></i>۲x و بالاتر</span>
+  <span><i class="legend-dot" style="background:#ffb36b"></i>کمتر از ۲x</span>
+  <span><i class="legend-dot" style="background:#bd8aff"></i>مسیر تغییرات</span>
+ </div>
+ <div class="note">نمودار به‌صورت زنده با ثبت داده‌های جدید به‌روزرسانی می‌شود؛ نمایش آن صرفاً سابقه است و نتیجه دور بعد را پیش‌بینی نمی‌کند.</div>
+</section>
 
+<section class="card">
+ <div class="heading">◈ آمار و تحلیل اطلاعات</div>
+ <div class="stats">
+  <div class="stat"><small>تعداد کل ضرایب</small><strong id="total">0</strong></div>
+  <div class="stat"><small>میانگین کل</small><strong id="average">--</strong></div>
+  <div class="stat"><small>بیشترین ضریب</small><strong id="maximum">--</strong></div>
+  <div class="stat"><small>کمترین ضریب</small><strong id="minimum">--</strong></div>
+  <div class="stat"><small>ضرایب کمتر از 2x</small><strong id="below">0</strong></div>
+  <div class="stat"><small>ضرایب 2x و بالاتر</small><strong id="above">0</strong></div>
+ </div>
+ <div class="stat" style="margin-top:10px"><small>میانگین 20 ضریب آخر</small><strong id="recentAverage">--</strong></div>
+ <div class="note">این اعداد فقط آمار داده‌های ثبت‌شده هستند. نتایج بازی تصادفی‌اند و این تحلیل تضمین‌کننده نتیجه آینده نیست.</div>
+</section>
+
+<section class="card">
+ <div class="heading">◈ تاریخچه ضرایب</div>
+ <div class="history" id="history"><div class="empty">هنوز ضریبی ثبت نشده است.</div></div>
+ <button class="btn secondary" onclick="exportData()">⬇ دریافت فایل پشتیبان</button>
+ <label class="file-label">⬆ بازیابی اطلاعات از فایل پشتیبان
+  <input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)">
+ </label>
+ <button class="btn danger" onclick="clearData()">پاک کردن تمام تاریخچه</button>
+</section>
+
+<section class="card">
+ <div class="heading">◈ پشتیبانی و ارسال تیکت</div>
+ <input class="input" id="ticketTitle" placeholder="موضوع پیام" style="font-size:13px;margin-bottom:10px">
+ <textarea class="input" id="ticketMessage" rows="4" placeholder="پیام خود را بنویس..." style="font-size:13px;resize:vertical"></textarea>
+ <button class="btn" onclick="sendTicket()">✉ ثبت تیکت پشتیبانی</button>
+ <div class="note">تیکت‌ها فعلاً فقط روی همین دستگاه ذخیره می‌شوند و برای پشتیبانی واقعی باید سرور متصل شود.</div>
+ <div id="ticketList"></div>
+</section>
+<div class="footer">AMIR🫰🏻MAHI · ANALYZER AI PRO+<br>ساخته‌شده با عشق ❤️</div>
 </div>
 
 <script>
-const STORAGE_KEY = "amirrsayi_crash_v1";
-const TICKET_KEY = "amirrsayi_tickets_v1";
+"use strict";
+const STORAGE_KEY="amirrsayi_crash_v1";
+const TICKET_KEY="amirrsayi_tickets_v1";
+let data=[];
+let tickets=[];
 
-let data = [];
-let tickets = [];
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(Array.isArray(saved)) data=saved.map(Number).filter(n=>Number.isFinite(n)&&n>=1);
+}catch(e){data=[]}
+try{
+ const savedTickets=JSON.parse(localStorage.getItem(TICKET_KEY)||"[]");
+ if(Array.isArray(savedTickets)) tickets=savedTickets;
+}catch(e){tickets=[]}
 
-try {
- const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
- if(Array.isArray(saved)){
-  data = saved.map(item => Number(item)).filter(n => Number.isFinite(n) && n >= 1);
- }
-} catch(e) { data = []; }
-
-try {
- const savedTickets = JSON.parse(localStorage.getItem(TICKET_KEY) || "[]");
- if(Array.isArray(savedTickets)) tickets = savedTickets;
-} catch(e) { tickets = []; }
-
-function saveData(){
- localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
 function addMultiplier(){
- const input = document.getElementById("multiplierInput");
- const value = Number(input.value.trim().replace(",", "."));
-
- if(!input.value.trim() || !Number.isFinite(value) || value < 1){
-  alert("داداشی یک ضریب معتبر مثل 1.25 وارد کن ❤️");
-  input.focus();
-  return;
+ const input=document.getElementById("multiplierInput");
+ const raw=input.value.trim().replace(",",".");
+ const value=Number(raw);
+ if(!raw||!Number.isFinite(value)||value<1){
+  alert("داداشی یک ضریب معتبر مثل 1.25 وارد کن ❤️");input.focus();return;
  }
-
  data.push(Number(value.toFixed(2)));
- saveData();
- input.value = "";
- render();
+ try{saveData()}catch(e){alert("ذخیره‌سازی انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.");return}
+ input.value="";
+ render(true);
 }
+document.getElementById("multiplierInput").addEventListener("keydown",e=>{if(e.key==="Enter")addMultiplier()});
 
-document.getElementById("multiplierInput").addEventListener("keydown", function(e){
- if(e.key === "Enter") addMultiplier();
-});
-
-function render(){
- const total = data.length;
- const sum = data.reduce((a,b)=>a+b,0);
-
- document.getElementById("total").textContent = total;
- document.getElementById("average").textContent =
-  total ? (sum/total).toFixed(2)+"x" : "--";
- document.getElementById("maximum").textContent =
-  total ? Math.max(...data).toFixed(2)+"x" : "--";
- document.getElementById("minimum").textContent =
-  total ? Math.min(...data).toFixed(2)+"x" : "--";
- document.getElementById("below").textContent =
-  data.filter(v=>v<2).length;
- document.getElementById("above").textContent =
-  data.filter(v=>v>=2).length;
-
- const recent = data.slice(-20);
- document.getElementById("recentAverage").textContent =
-  recent.length ? (recent.reduce((a,b)=>a+b,0)/recent.length).toFixed(2)+"x" : "--";
-
- const history = document.getElementById("history");
- if(!total){
-  history.innerHTML = '<div class="empty">هنوز ضریبی ثبت نشده است.</div>';
- }else{
-  history.innerHTML = data.slice().reverse().map((v,i)=>
-   '<div class="history-row"><span>دور '+(total-i)+'</span><span class="multiplier">'+v.toFixed(2)+'x</span></div>'
+function render(animateLast=false){
+ const total=data.length;
+ const sum=data.reduce((a,b)=>a+b,0);
+ document.getElementById("total").textContent=total;
+ document.getElementById("average").textContent=total?(sum/total).toFixed(2)+"x":"--";
+ document.getElementById("maximum").textContent=total?Math.max(...data).toFixed(2)+"x":"--";
+ document.getElementById("minimum").textContent=total?Math.min(...data).toFixed(2)+"x":"--";
+ document.getElementById("below").textContent=data.filter(v=>v<2).length;
+ document.getElementById("above").textContent=data.filter(v=>v>=2).length;
+ const recent=data.slice(-20);
+ document.getElementById("recentAverage").textContent=recent.length?(recent.reduce((a,b)=>a+b,0)/recent.length).toFixed(2)+"x":"--";
+ const history=document.getElementById("history");
+ if(!total){history.innerHTML='<div class="empty">هنوز ضریبی ثبت نشده است.</div>'}
+ else{
+  history.innerHTML=data.slice().reverse().map((v,i)=>
+   '<div class="history-row'+(animateLast&&i===0?' new-record':'')+'"><span>دور '+(total-i)+'</span><span class="multiplier">'+v.toFixed(2)+'x</span></div>'
   ).join("");
  }
-
  drawMultiplierChart();
 }
 
 function drawMultiplierChart(){
- const canvas = document.getElementById("multiplierChart");
- if(!canvas) return;
-
- const rect = canvas.getBoundingClientRect();
- if(!rect.width || !rect.height) return;
-
- const ctx = canvas.getContext("2d");
- const dpr = window.devicePixelRatio || 1;
-
- canvas.width = Math.round(rect.width*dpr);
- canvas.height = Math.round(rect.height*dpr);
+ const canvas=document.getElementById("multiplierChart");
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const ctx=canvas.getContext("2d");
+ const dpr=Math.max(1,window.devicePixelRatio||1);
+ canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
  ctx.setTransform(dpr,0,0,dpr,0,0);
-
- const w = rect.width;
- const h = rect.height;
- const pad = 30;
-
+ const w=rect.width,h=rect.height,pad=30;
  ctx.clearRect(0,0,w,h);
-
- const values = data.slice(-30);
-
- document.getElementById("chartCount").textContent = data.length+" رکورد";
- document.getElementById("lastMultiplier").textContent =
-  data.length ? "آخرین ضریب: "+data[data.length-1].toFixed(2)+"x" : "آخرین ضریب: --";
-
- ctx.strokeStyle = "rgba(180,130,255,.16)";
- ctx.lineWidth = 1;
-
- for(let i=0;i<5;i++){
-  const y = pad+(h-pad*2)*i/4;
-  ctx.beginPath();
-  ctx.moveTo(pad,y);
-  ctx.lineTo(w-pad,y);
-  ctx.stroke();
- }
-
+ const values=data.slice(-30);
+ document.getElementById("chartCount").textContent=data.length+" رکورد";
+ document.getElementById("lastMultiplier").textContent=data.length?"آخرین ضریب: "+data[data.length-1].toFixed(2)+"x":"آخرین ضریب: --";
+ ctx.strokeStyle="rgba(180,130,255,.16)";ctx.lineWidth=1;
+ for(let i=0;i<5;i++){const y=pad+(h-pad*2)*i/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}
  if(!values.length){
-  ctx.fillStyle = "#aa91c5";
-  ctx.font = "12px Tahoma";
-  ctx.textAlign = "center";
-  ctx.fillText("برای نمایش نمودار اولین ضریب را ثبت کن",w/2,h/2);
-  return;
+  ctx.fillStyle="#aa91c5";ctx.font="12px Tahoma";ctx.textAlign="center";
+  ctx.fillText("برای نمایش نمودار اولین ضریب را ثبت کن",w/2,h/2);return;
  }
-
- const max = Math.max(2,...values)*1.15;
- const min = 0;
-
- const points = values.map((v,i)=>({
-  x: values.length===1 ? w/2 : pad+i*(w-pad*2)/(values.length-1),
-  y: h-pad-(v-min)/(max-min)*(h-pad*2)
- }));
-
- const gradient = ctx.createLinearGradient(0,0,w,h);
- gradient.addColorStop(0,"#00eaff");
- gradient.addColorStop(1,"#c23cff");
-
- ctx.beginPath();
+ const max=Math.max(2,...values)*1.15;
+ const points=values.map((v,i)=>({x:values.length===1?w/2:pad+i*(w-pad*2)/(values.length-1),y:h-pad-(v/max)*(h-pad*2)}));
+ const area=ctx.createLinearGradient(0,pad,0,h-pad);
+ area.addColorStop(0,"rgba(0,234,255,.20)");area.addColorStop(1,"rgba(183,122,255,0)");
+ ctx.beginPath();ctx.moveTo(points[0].x,h-pad);points.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(points[points.length-1].x,h-pad);ctx.closePath();ctx.fillStyle=area;ctx.fill();
+ const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,"#00eaff");gradient.addColorStop(1,"#c23cff");
+ ctx.beginPath();points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
+ ctx.strokeStyle=gradient;ctx.lineWidth=3;ctx.lineJoin="round";ctx.lineCap="round";ctx.shadowColor="#9b48ff";ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;
  points.forEach((p,i)=>{
-  if(i===0) ctx.moveTo(p.x,p.y);
-  else ctx.lineTo(p.x,p.y);
+  ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle=values[i]>=2?"#5affce":"#ffb36b";ctx.fill();
+  ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.strokeStyle=values[i]>=2?"rgba(90,255,206,.20)":"rgba(255,179,107,.20)";ctx.lineWidth=2;ctx.stroke();
  });
- ctx.strokeStyle = gradient;
- ctx.lineWidth = 3;
- ctx.shadowColor = "#9b48ff";
- ctx.shadowBlur = 12;
- ctx.stroke();
- ctx.shadowBlur = 0;
-
- points.forEach((p,i)=>{
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,4,0,Math.PI*2);
-  ctx.fillStyle = values[i]>=2 ? "#5affce" : "#ffb36b";
-  ctx.fill();
- });
-
- const last = points[points.length-1];
- ctx.fillStyle = "#ffffff";
- ctx.font = "bold 11px Tahoma";
- ctx.textAlign = "center";
- ctx.fillText(
-  values[values.length-1].toFixed(2)+"x",
-  Math.max(25,Math.min(w-25,last.x)),
-  Math.max(15,last.y-13)
- );
+ const last=points[points.length-1];
+ ctx.fillStyle="#fff";ctx.font="bold 11px Tahoma";ctx.textAlign="center";
+ ctx.fillText(values[values.length-1].toFixed(2)+"x",Math.max(25,Math.min(w-25,last.x)),Math.max(15,last.y-15));
 }
-
 window.addEventListener("resize",drawMultiplierChart);
 
 function exportData(){
- const backup = {
-  app:"AMIR🫰🏻MAHI ANALYZER AI PRO+",
-  date:new Date().toISOString(),
-  multipliers:data,
-  tickets:tickets
- };
-
- const blob = new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
- const url = URL.createObjectURL(blob);
- const a = document.createElement("a");
- a.href = url;
- a.download = "AMIR-MAHI-backup.json";
- a.click();
- URL.revokeObjectURL(url);
+ const backup={app:"AMIR🫰🏻MAHI ANALYZER AI PRO+",date:new Date().toISOString(),multipliers:data,tickets:tickets};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="AMIR-MAHI-backup.json";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
 function importData(event){
- const file = event.target.files[0];
- if(!file) return;
-
- const reader = new FileReader();
-
- reader.onload = function(){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(){
   try{
-   const backup = JSON.parse(reader.result);
-   const imported = Array.isArray(backup) ? backup : backup.multipliers;
-
-   if(!Array.isArray(imported)) throw new Error("invalid");
-
-   const clean = imported.map(Number).filter(n=>Number.isFinite(n)&&n>=1);
-   if(!confirm(clean.length+" ضریب معتبر پیدا شد. اطلاعات فعلی جایگزین شود؟")) return;
-
-   data = clean;
-   if(!Array.isArray(backup) && Array.isArray(backup.tickets)){
-    tickets = backup.tickets;
-    localStorage.setItem(TICKET_KEY,JSON.stringify(tickets));
-   }
-
-   saveData();
-   render();
-   renderTickets();
-   alert("اطلاعات با موفقیت بازیابی شد ❤️");
-  }catch(e){
-   alert("فایل پشتیبان معتبر نیست.");
-  }
-  event.target.value = "";
+   const backup=JSON.parse(reader.result);
+   const imported=Array.isArray(backup)?backup:backup.multipliers;
+   if(!Array.isArray(imported))throw new Error("invalid");
+   const clean=imported.map(Number).filter(n=>Number.isFinite(n)&&n>=1);
+   if(!confirm(clean.length+" ضریب معتبر پیدا شد. اطلاعات فعلی جایگزین شود؟"))return;
+   data=clean;
+   if(!Array.isArray(backup)&&Array.isArray(backup.tickets)){tickets=backup.tickets;localStorage.setItem(TICKET_KEY,JSON.stringify(tickets))}
+   saveData();render();renderTickets();alert("اطلاعات با موفقیت بازیابی شد ❤️");
+  }catch(e){alert("فایل پشتیبان معتبر نیست یا ذخیره‌سازی انجام نشد.")}
+  finally{event.target.value=""}
  };
-
  reader.readAsText(file);
 }
-
 function clearData(){
- if(!data.length) return;
+ if(!data.length)return;
  if(confirm("داداشی مطمئنی تمام ضرایب ثبت‌شده پاک شوند؟")){
-  data = [];
-  saveData();
-  render();
+  data=[];saveData();render();
  }
 }
-
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(ch){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
- });
+ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-
 function sendTicket(){
- const title = document.getElementById("ticketTitle").value.trim();
- const message = document.getElementById("ticketMessage").value.trim();
-
- if(!title || !message){
-  alert("موضوع و متن پیام را کامل کن داداشی.");
-  return;
- }
-
- tickets.unshift({
-  title:title,
-  message:message,
-  date:new Date().toLocaleString("fa-IR")
- });
-
- localStorage.setItem(TICKET_KEY,JSON.stringify(tickets));
- document.getElementById("ticketTitle").value = "";
- document.getElementById("ticketMessage").value = "";
-
- renderTickets();
- alert("تیکت روی دستگاه ذخیره شد ❤️");
+ const title=document.getElementById("ticketTitle").value.trim();
+ const message=document.getElementById("ticketMessage").value.trim();
+ if(!title||!message){alert("موضوع و متن پیام را کامل کن داداشی.");return}
+ tickets.unshift({title,message,date:new Date().toLocaleString("fa-IR")});
+ try{localStorage.setItem(TICKET_KEY,JSON.stringify(tickets))}
+ catch(e){alert("ذخیره تیکت انجام نشد؛ فضای ذخیره‌سازی را بررسی کن.");return}
+ document.getElementById("ticketTitle").value="";
+ document.getElementById("ticketMessage").value="";
+ renderTickets();alert("تیکت روی دستگاه ذخیره شد ❤️");
 }
-
 function renderTickets(){
- const box = document.getElementById("ticketList");
-
- if(!tickets.length){
-  box.innerHTML = "";
-  return;
- }
-
- box.innerHTML = '<div style="color:#cbb3ed;font-size:11px;margin-top:17px">تیکت‌های ذخیره‌شده</div>'+
- tickets.map(t=>
-  '<div class="ticket-item"><b>'+escapeHTML(t.title)+'</b><br>'+
-  escapeHTML(t.message)+'<br><span style="color:#9385aa">'+
-  escapeHTML(t.date||"")+'</span></div>'
- ).join("");
+ const box=document.getElementById("ticketList");
+ if(!tickets.length){box.innerHTML="";return}
+ box.innerHTML='<div style="color:#cbb3ed;font-size:11px;margin-top:17px">تیکت‌های ذخیره‌شده</div>'+
+ tickets.map(t=>'<div class="ticket-item"><b>'+escapeHTML(t.title)+'</b><br>'+escapeHTML(t.message)+'<br><span style="color:#9385aa">'+escapeHTML(t.date||"")+'</span></div>').join("");
 }
-
 function createFloatingNumbers(){
- const layer = document.getElementById("floating");
- const nums = ["1.25x","2.40x","5.60x","1.80x","3.20x","8.50x","1.10x","4.70x"];
-
+ const layer=document.getElementById("floating");
+ const nums=["1.25x","2.40x","5.60x","1.80x","3.20x","8.50x","1.10x","4.70x"];
  nums.forEach((num,i)=>{
-  const el = document.createElement("div");
-  el.className = "floatnum";
-  el.textContent = num;
-  el.style.left = (5+(i*13)%90)+"%";
-  el.style.animationDelay = (i*1.6)+"s";
-  el.style.animationDuration = (11+(i%5)*2)+"s";
+  const el=document.createElement("div");el.className="floatnum";el.textContent=num;
+  el.style.left=(5+(i*13)%90)+"%";el.style.animationDelay=(i*1.6)+"s";el.style.animationDuration=(11+(i%5)*2)+"s";
   layer.appendChild(el);
  });
 }
-
 createFloatingNumbers();
 render();
 renderTickets();
 </script>
-
 </body>
-</html>
+ </html>
+
